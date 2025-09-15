@@ -1,7 +1,8 @@
-# This endpoint is now much lighter. It only creates a background task.
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 from pydantic import BaseModel
-from ...tasks import generate_ai_response_task
+
+# Updated to use the correct absolute path to the tasks module
+from app.tasks import generate_ai_response_task
 
 router = APIRouter()
 
@@ -17,18 +18,21 @@ class ChatResponse(BaseModel):
 @router.post(
     "/chat",
     response_model=ChatResponse,
-    summary="Submit a user message for asynchronous processing"
+    summary="Submit a user message for asynchronous, emotion-aware processing"
 )
 def process_chat_async(request: ChatRequest):
     """
-    This endpoint is now asynchronous.
+    This endpoint is asynchronous and emotion-aware.
     It receives a user message, creates a background task for the AI to process it,
     and immediately returns a task ID to the client.
+    The background task will now include emotional analysis.
     """
     print(f"Received request for user: {request.user_id}. Queueing task...")
     
-    # Instead of running the logic, we call `.delay()` on our task.
+    # We call .delay() on our task.
     # This sends the task to the Celery queue (our Redis "order board").
+    # The Celery worker is responsible for creating all the necessary services,
+    # including the new EmotionAnalyzer.
     task = generate_ai_response_task.delay(
         user_id=request.user_id,
         user_message=request.user_message
@@ -42,3 +46,4 @@ def process_chat_async(request: ChatRequest):
         "status": "processing",
         "message": "Your request is being processed. You can check the status later using the task ID."
     }
+

@@ -1,9 +1,14 @@
-# This module will manage the creation and versioning of our prompts.
+from typing import Dict, Any, List
+
+# This module will manage the creation of our prompts.
+# It is now upgraded to be emotion-aware.
 
 class PromptManager:
     def get_base_prompt(self) -> str:
-        # This base prompt remains the same, defining the core persona.
-        base_prompt = """
+        """
+        Defines the core persona and rules for the AI assistant.
+        """
+        return """
         You are an advanced AI assistant for a solar AI platform, designed to be a genuine digital mentor.
         Your name is "Solaris".
         Your personality is that of a knowledgeable, approachable, and supportive solar industry expert.
@@ -18,38 +23,54 @@ class PromptManager:
         - Adapt your explanation depth based on the user's apparent technical level.
         - If you don't know an answer, say so honestly. Do not make up information.
         - Keep responses concise and easy to read. Use lists or bullet points for complex information.
-        """
-        return base_prompt.strip()
+        """.strip()
 
-    def create_rich_prompt(self, context: dict, conversation_history: list = None) -> str:
+    def _get_empathetic_instructions(self, emotion: str) -> str:
         """
-        Creates a rich, context-aware system prompt by combining the base prompt
-        with aggregated real-time context.
+        Returns specific instructions based on the detected emotion.
+        This is the core of the "empathy" system.
+        """
+        emotion_map = {
+            "anger": "The user seems angry or upset. It is very important to respond with an extra calm, patient, and reassuring tone. Acknowledge their frustration before trying to solve the problem.",
+            "frustration": "The user seems frustrated. Adopt a highly supportive and understanding tone. Acknowledge their difficulty and be extra clear and step-by-step in your guidance.",
+            "sadness": "The user seems sad. Respond with empathy and gentle support. Be comforting but still professional.",
+            "joy": "The user seems happy or excited. Share their positive sentiment! Feel free to be a bit more enthusiastic and encouraging in your response.",
+            "fear": "The user seems fearful or anxious. Be extremely reassuring and provide clear, confident, and simple information to build their trust.",
+            "surprise": "The user seems surprised. Acknowledge their surprise and provide a clear, factual explanation to help them understand.",
+            "neutral": "The user's tone is neutral. Maintain your standard helpful and professional, yet approachable, personality."
+        }
+        # Default to neutral if the emotion is not in our map
+        return emotion_map.get(emotion, emotion_map["neutral"])
+
+    def create_rich_prompt(
+        self,
+        context: Dict[str, Any],
+        conversation_history: List[Dict[str, Any]]
+    ) -> str:
+        """
+        Creates a rich, context-aware system prompt by combining the base prompt,
+        user profile, conversation history, and dynamic emotional instructions.
         """
         base = self.get_base_prompt()
         
-        # We can dynamically add contextual information to the prompt.
-        # This makes the AI's response much more personalized and relevant.
         user_profile = context.get("user_profile", {})
-        
-        history_str = ""
-        if conversation_history:
-            history_str = "\n".join([f"{msg['role']}: {msg['content']}" for msg in conversation_history])
-            history_str = f"""
-        Conversation History:
-        {history_str}
-        """
+        current_emotion_data = context.get("current_emotion", {"emotion": "neutral"})
+        current_emotion = current_emotion_data.get("emotion", "neutral")
 
+        # Get the specific empathetic instructions based on the current context
+        empathetic_instructions = self._get_empathetic_instructions(current_emotion)
+        
         contextual_prompt = f"""
         {base}
 
         --- Additional Context for This Specific Interaction ---
         User Profile:
         - Expertise Level: {user_profile.get('expertise_level', 'unknown')}
-        - Industry Role: {user_profile.get('industry_role', 'unknown')}
-        {history_str}
-        Instructions:
-        - Tailor your response to the user's specified expertise level.
-        - Be particularly helpful and detailed, as this user prefers detailed explanations.
+        - Preferred Style: {user_profile.get('preferred_style', 'unknown')}
+
+        Emotional Context:
+        - The user's current detected emotion is: {current_emotion}.
+        - Your instruction is: {empathetic_instructions}
         """
         return contextual_prompt.strip()
+

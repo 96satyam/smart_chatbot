@@ -1,26 +1,33 @@
 from typing import Dict, Any, List
 from .session_manager import SessionManager
+from .emotion_analyzer import EmotionAnalyzer
 
 class ContextManager:
     """
     Aggregates all necessary context for generating a rich prompt.
-    This is now upgraded to use the SessionManager for real conversation history.
+    This is now upgraded to use the SessionManager for history and the
+    EmotionAnalyzer for real-time emotional context.
     """
-    def __init__(self, session_manager: SessionManager):
-        # We now require a session manager to be injected.
-        self.session_manager = session_manager
-
-    def aggregate_context(self, user_id: str) -> Dict[str, Any]:
+    def __init__(self, session_manager: SessionManager, emotion_analyzer: EmotionAnalyzer):
         """
-        Gathers context from various sources. For now, it focuses on conversation history.
-        In the future, this will also fetch user profile data from PostgreSQL.
+        Requires both a SessionManager and an EmotionAnalyzer to be injected.
+        """
+        self.session_manager = session_manager
+        self.emotion_analyzer = emotion_analyzer
+
+    def aggregate_context(self, user_id: str, user_message: str) -> Dict[str, Any]:
+        """
+        Gathers context from various sources, now including the user's current emotion.
         """
         print(f"Aggregating context for user_id: {user_id}...")
         
-        # Fetch real conversation history from the session manager.
+        # 1. Fetch real conversation history from the session manager.
         conversation_history = self.session_manager.get_conversation_history(user_id)
         
-        # Placeholder for future user profile data from PostgreSQL
+        # 2. Analyze the emotion of the CURRENT user message.
+        current_emotion = self.emotion_analyzer.analyze_emotion(user_message)
+
+        # 3. Placeholder for future user profile data from PostgreSQL
         user_profile = {
             "user_id": user_id,
             "expertise_level": 5, # Will be fetched from DB
@@ -30,7 +37,8 @@ class ContextManager:
         aggregated = {
             "user_profile": user_profile,
             "conversation_history": conversation_history,
-             "retrieved_knowledge": [
+            "current_emotion": current_emotion, # Add the detected emotion to the context
+            "retrieved_knowledge": [
                 # Relevant knowledge chunks from Pinecone would go here in a future step
             ]
         }

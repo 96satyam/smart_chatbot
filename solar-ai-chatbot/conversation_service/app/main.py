@@ -18,7 +18,7 @@ from fastapi import FastAPI
 from .api.endpoints import health, chat, tasks 
 
 app = FastAPI(
-    title="Solar AI Chatbot - Conversation Service",
+    title="AI Chatbot - Conversation Service",
     description="Handles real-time user conversations, context management, and message processing.",
     version="0.3.0" # Bump version for new feature
 )

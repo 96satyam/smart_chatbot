@@ -7,6 +7,7 @@ from .services.context_manager import ContextManager
 from .services.safety_manager import SafetyManager
 from .services.cache_manager import CacheManager
 from .services.session_manager import SessionManager
+from .services.emotion_analyzer import EmotionAnalyzer # Import EmotionAnalyzer
 from .core.config import settings
 
 # In a real, larger application, you would manage these dependencies
@@ -26,7 +27,8 @@ def generate_ai_response_task(user_id: str, user_message: str):
     # Each task run would get a connection from the pool.
     cache_manager = CacheManager(host=settings.REDIS_HOST, port=settings.REDIS_PORT)
     session_manager = SessionManager(host=settings.REDIS_HOST, port=settings.REDIS_PORT)
-    context_manager = ContextManager(session_manager=session_manager)
+    emotion_analyzer = EmotionAnalyzer() # Instantiate EmotionAnalyzer
+    context_manager = ContextManager(session_manager=session_manager, emotion_analyzer=emotion_analyzer) # Pass emotion_analyzer
     safety_manager = SafetyManager()
     llm_client = LLMClient()
     prompt_manager = PromptManager()

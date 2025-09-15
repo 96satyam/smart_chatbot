@@ -10,25 +10,27 @@ The project follows a microservices architecture, with a clear separation of con
 
 ### 1. Conversation Service (`conversation_service/`)
 
-This is the core service handling user interactions.
+This is the core service handling user interactions, now enhanced with emotion-aware processing.
 
 *   **FastAPI Application (`app/main.py`):**
     *   Exposes RESTful API endpoints for real-time chat and asynchronous task status retrieval.
     *   Utilizes FastAPI for high-performance API development.
-    *   Integrates with Celery for offloading heavy AI processing.
+    *   Integrates with Celery for offloading heavy AI processing, ensuring a responsive user experience.
     *   Includes a `/ping` endpoint for health checks.
 
 *   **Celery Background Tasks (`app/tasks.py`, `app/core/celery_app.py`):**
     *   Manages asynchronous execution of AI-intensive operations, such as `generate_ai_response_task`.
     *   Uses Redis as both a message broker and a backend for storing task results, ensuring responsiveness of the main API.
+    *   Tasks now orchestrate emotion analysis, context aggregation, and response generation.
 
 *   **Core Services (`app/services/`):**
     *   **`CacheManager`:** Implements caching mechanisms using Redis to store and retrieve AI-generated responses, reducing latency and computational costs.
-    *   **`ContextManager`:** Aggregates diverse contextual information, including user profiles, real-time conversation history, and retrieved knowledge, to enrich prompt generation.
+    *   **`ContextManager`:** Aggregates diverse contextual information, including user profiles, real-time conversation history, and **real-time emotional state** (derived from `EmotionAnalyzer`), to enrich prompt generation.
+    *   **`EmotionAnalyzer`:** Utilizes a pre-trained Hugging Face `distilroberta-base` model to detect the emotional tone of user messages, enabling the AI to respond with greater empathy and contextual awareness.
     *   **`LLMClient`:** Encapsulates all interactions with the OpenAI API, handling prompt submission and response retrieval, including conversation history.
-    *   **`PromptManager`:** Dynamically constructs and manages system prompts, combining a base persona with contextual data to guide the AI's behavior and response style.
+    *   **`PromptManager`:** Dynamically constructs and manages system prompts, combining a base persona with contextual data, including detected emotions, to guide the AI's behavior and response style.
     *   **`SafetyManager`:** Ensures content safety by validating both user input and AI output against a custom blocklist and a profanity-check library.
-    *   **`SessionManager`:** Manages short-term conversational memory, storing and retrieving recent message exchanges for each user session in Redis.
+    *   **`SessionManager`:** Manages short-term conversational memory, storing and retrieving recent message exchanges for each user session in Redis, now using `update_conversation_history` for robust history management.
 
 ### 2. Data Management
 
