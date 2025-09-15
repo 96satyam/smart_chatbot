@@ -1,0 +1,36 @@
+{
+  "conversations": [
+    {
+      "user_email": "installer1@example.com",
+      "user_type": "installer",
+      "conversation_type": "troubleshooting",
+      "messages": [
+        {
+          "user": "My solar panel efficiency dropped by 20% this week on site Alpha-7.",
+          "assistant": "I can help you diagnose this efficiency drop. Let me check a few things with you. First, have you noticed any physical changes to the panels - dirt, debris, or shading?",
+          "context_used": ["weather_data", "maintenance_schedules"],
+          "agents_recommended": ["agent_1", "agent_4"]
+        },
+        {
+          "user": "No, the panels are clean. Weather has been clear all week.",
+          "assistant": "Understood. The next step is to check the inverter for any fault codes. Are you able to access the inverter's diagnostic panel?",
+          "context_used": ["inverter_manual_model_X"],
+          "agents_recommended": ["agent_2"]
+        }
+      ]
+    },
+    {
+      "user_email": "homeowner1@example.com",
+      "user_type": "homeowner",
+      "conversation_type": "general_query",
+      "messages": [
+        {
+          "user": "Hi! I was wondering how much I'm saving on my electricity bill with my solar panels.",
+          "assistant": "Hello! I'd be happy to give you an estimate. To do that, I'll need to know your average monthly electricity bill before you had the panels installed. Could you provide that?",
+          "context_used": ["user_system_specs"],
+          "agents_recommended": ["agent_3"]
+        }
+      ]
+    }
+  ]
+}

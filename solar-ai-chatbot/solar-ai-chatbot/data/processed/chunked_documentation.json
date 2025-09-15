@@ -1,0 +1,1712 @@
+[
+    {
+        "chunk_id": "ahj_rule_checker_api_docs__api_documentation",
+        "content": "# API Documentation\n# AHJ Rule Checker Agent \u2013 API Documentation",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "api_docs.md",
+            "section_title": "# API Documentation"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_api_docs_base_url",
+        "content": "## Base URL",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "api_docs.md",
+            "section_title": "Base URL"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_api_docs_endpoints",
+        "content": "## Endpoints\n\n#",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "api_docs.md",
+            "section_title": "Endpoints"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_api_docs_1_submit_planset",
+        "content": "## 1. Submit Planset\n**POST** `/planset/verify`\n\n- **Description**: Uploads a planset and initiates AHJ compliance verification.\n- **Request Body**:\n  ```json\n  {\n    \"planset_file\": \"<base64_encoded_pdf>\",\n    \"project_id\": \"string\"\n  }\n\n{\n  \"status\": \"processing\",\n  \"project_id\": \"12345\",\n  \"message\": \"Planset received. Verification in progress.\"\n}\n\n2. Check Verification Status\n\nGET /planset/status/{project_id}\n\nDescription: Retrieves the current status of verification.\n\nResponse:\n\n{\n  \"project_id\": \"12345\",\n  \"status\": \"completed\",\n  \"ahj\": \"City of Los Angeles, CA\",\n  \"rules_checked\": 42,\n  \"compliance_result\": \"pass\",\n  \"report_url\": \"https://example.com/reports/12345\"\n}\n\n3. Get Compliance Report\n\nGET /planset/report/{project_id}\n\nDescription: Fetches the detailed compliance report.\n\nResponse:\n\n{\n  \"project_id\": \"12345\",\n  \"address\": \"123 Main St, Los Angeles, CA\",\n  \"ahj\": \"Los Angeles Department of Building and Safety\",\n  \"rules_violated\": [\n    {\n      \"rule_id\": \"LADBS-1001\",\n      \"description\": \"Maximum rooftop load exceeded\",\n      \"planset_reference\": \"Page 4, Structural Section\"\n    }\n  ],\n  \"rules_passed\": 41\n}\n\n\n---\n\n#",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "api_docs.md",
+            "section_title": "1. Submit Planset"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_api_docs_examplesmd",
+        "content": "## **examples.md**\n```markdown\n# AHJ Rule Checker Agent \u2013 Examples",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "api_docs.md",
+            "section_title": "**examples.md**"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_api_docs_example_1_valid_planset",
+        "content": "## Example 1: Valid Planset\n**Input**:  \n- Address extracted: *123 Main St, Los Angeles, CA*  \n- Local AHJ: *Los Angeles Department of Building and Safety*  \n- Planset structural and fire safety compliance: \u2705  \n\n**Output**:  \n\n\nCompliance Report: PASS\n\n42 rules checked\n\n0 violations found\n\n\n---",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "api_docs.md",
+            "section_title": "Example 1: Valid Planset"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_api_docs_example_2_planset_with_violations",
+        "content": "## Example 2: Planset with Violations\n**Input**:  \n- Address extracted: *456 Pine Ave, San Diego, CA*  \n- Local AHJ: *City of San Diego Development Services Department*  \n- Planset shows roof load capacity not meeting AHJ standard.  \n\n**Output**:  \n\n\nCompliance Report: FAIL\n\nViolations:\n\nRoof load capacity below required minimum.\n\nMissing electrical one-line diagram.\n\n\n---",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "api_docs.md",
+            "section_title": "Example 2: Planset with Violations"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_api_docs_example_3_missing_information_in_planset",
+        "content": "## Example 3: Missing Information in Planset\n**Input**:  \n- Planset missing address field.  \n\n**Output**:  \n\n\nCompliance Report: ERROR\nReason: Could not extract site address. Please resubmit with a complete planset.",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "api_docs.md",
+            "section_title": "Example 3: Missing Information in Planset"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_overview__ahj_rule_checker_agent_overview",
+        "content": "# AHJ Rule Checker Agent: Overview",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "overview.md",
+            "section_title": "# AHJ Rule Checker Agent: Overview"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_overview_introduction",
+        "content": "## Introduction\nThe AHJ (Authority Having Jurisdiction) Rule Checker Agent is a vital component of the Solar AI Chatbot system, designed to ensure that solar installation plans comply with the specific building codes, zoning ordinances, and permitting requirements set forth by local governmental authorities. This agent automates the process of extracting relevant site information from design documents (plansets), retrieving up-to-date AHJ regulations, and cross-referencing them to identify any discrepancies or non-compliance issues.",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "overview.md",
+            "section_title": "Introduction"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_overview_purpose",
+        "content": "## Purpose\nThe primary purpose of the AHJ Rule Checker Agent is to mitigate risks associated with non-compliant solar installations, prevent costly delays in the permitting process, and ensure that all proposed designs adhere to the local AHJ's requirements. By automating this verification process, it significantly reduces manual effort, enhances accuracy, and accelerates the project approval timeline.",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "overview.md",
+            "section_title": "Purpose"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_overview_key_capabilities",
+        "content": "## Key Capabilities\n*   **Planset Data Extraction:** Extracts critical site-specific information (e.g., address, proposed system details, structural information) from comprehensive solar planset documents.\n*   **Local AHJ Identification:** Determines the specific Authority Having Jurisdiction (e.g., city building department, county planning office) based on the extracted site location.\n*   **Automated Rule Retrieval:** Scrapes and gathers the latest building codes, zoning ordinances, permitting requirements, and other relevant regulations directly from the identified AHJ's official website or databases.\n*   **Compliance Verification:** Compares the details within the planset against the retrieved AHJ rules to identify potential violations, errors, or areas of non-compliance. This includes checking for:\n    *   Setback requirements\n    *   Height restrictions\n    *   Structural load limits\n    *   Fire safety codes\n    *   Electrical code adherence\n    *   Permit application prerequisites\n    *   Specific design standards\n*   **Discrepancy Reporting:** Generates detailed reports highlighting any identified issues, providing clear explanations and references to the specific AHJ rules that are not being met.\n*   **Integration with Design Workflow:** Provides actionable feedback to designers and installers, enabling them to make necessary adjustments before permit submission.",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "overview.md",
+            "section_title": "Key Capabilities"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_overview_how_it_works",
+        "content": "## How it Works\n1.  **Input:** A comprehensive planset document (e.g., PDF, CAD file) containing solar design, proposals, and installation information is provided to the agent.\n2.  **Information Extraction:** The agent uses advanced document parsing (OCR, NLP) to extract key data points such as site address, proposed system capacity, structural details, and other relevant design parameters.\n3.  **AHJ Identification:** Based on the site address, the agent identifies the specific local Authority Having Jurisdiction responsible for that service area.\n4.  **Rule Scraping/Retrieval:** The agent accesses the identified AHJ's online resources (website, public databases) to scrape or retrieve the most current building codes, zoning ordinances, and permitting guidelines.\n5.  **Verification Logic:** The extracted planset data is then systematically compared against the retrieved AHJ rules using a set of predefined compliance checks and logical rules.\n6.  **Report Generation:** A detailed compliance report is generated, outlining any detected issues, their severity, and references to the specific rules violated.\n7.  **Output:** The compliance report is made available to the relevant stakeholders (designers, installers) for review and action.",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "overview.md",
+            "section_title": "How it Works"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_overview_integration",
+        "content": "## Integration\nThe AHJ Rule Checker Agent integrates seamlessly into the solar project lifecycle, particularly with:\n*   **Design & Engineering Tools:** Provides early feedback to design teams to ensure compliance from the outset.\n*   **Permitting Agents:** Feeds verified compliance data to agents responsible for submitting permit applications.\n*   **Project Management Systems:** Updates project status with compliance checks and identified issues.",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "overview.md",
+            "section_title": "Integration"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_overview_benefits",
+        "content": "## Benefits\n*   **Risk Reduction:** Minimizes the risk of project rejections and delays due to non-compliance with local codes.\n*   **Cost Savings:** Avoids costly rework, resubmission fees, and potential fines.\n*   **Accelerated Permitting:** Streamlines the permitting process by ensuring designs meet AHJ requirements upfront.\n*   **Enhanced Accuracy:** Automates a complex, detail-oriented task, reducing human error.\n*   **Scalability:** Efficiently handles compliance checks for a large volume of projects across diverse AHJ jurisdictions.\n*   **Improved Installer Confidence:** Provides assurance that installations adhere to all necessary local regulations.",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "overview.md",
+            "section_title": "Benefits"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_troubleshooting__troubleshooting",
+        "content": "# Troubleshooting\n# AHJ Rule Checker Agent \u2013 Troubleshooting Guide",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "troubleshooting.md",
+            "section_title": "# Troubleshooting"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_troubleshooting_common_issues__fixes",
+        "content": "## Common Issues & Fixes\n\n#",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "troubleshooting.md",
+            "section_title": "Common Issues & Fixes"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_troubleshooting_1_address_not_extracted",
+        "content": "## 1. Address Not Extracted\n- **Symptom**: Error: \"Could not extract site address.\"\n- **Cause**: Planset missing required address field or OCR failure on scanned PDF.\n- **Fix**: Ensure the address is present and clearly written. Use machine-readable PDFs.\n\n---\n\n#",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "troubleshooting.md",
+            "section_title": "1. Address Not Extracted"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_troubleshooting_2_ahj_not_found",
+        "content": "## 2. AHJ Not Found\n- **Symptom**: \"No matching AHJ for given address.\"\n- **Cause**: Address lookup failed or jurisdiction data unavailable.\n- **Fix**: Verify the address format. Update jurisdiction database if missing.\n\n---\n\n#",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "troubleshooting.md",
+            "section_title": "2. AHJ Not Found"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_troubleshooting_3_incomplete_rule_scraping",
+        "content": "## 3. Incomplete Rule Scraping\n- **Symptom**: Compliance check misses certain rules.\n- **Cause**: AHJ website structure changed.\n- **Fix**: Update scraping logic or fallback to cached regulations.\n\n---\n\n#",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "troubleshooting.md",
+            "section_title": "3. Incomplete Rule Scraping"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_troubleshooting_4_false_violations",
+        "content": "## 4. False Violations\n- **Symptom**: Planset flagged incorrectly.\n- **Cause**: NLP misinterpretation or outdated AHJ rules.\n- **Fix**: Review extracted text manually. Re-run after updating AHJ rules.\n\n---\n\n#",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "troubleshooting.md",
+            "section_title": "4. False Violations"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_troubleshooting_5_long_processing_times",
+        "content": "## 5. Long Processing Times\n- **Symptom**: Verification stuck at \"processing.\"\n- **Cause**: Large planset file or slow AHJ site response.\n- **Fix**: Retry with optimized PDF. Use async mode for large projects.\n\n---",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "troubleshooting.md",
+            "section_title": "5. Long Processing Times"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_troubleshooting_support",
+        "content": "## Support\nIf issues persist, contact support with:\n- Project ID\n- Planset file\n- AHJ name\n- Error logs",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "troubleshooting.md",
+            "section_title": "Support"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_use_cases__ahj_rule_checker_agent_use_cases",
+        "content": "# AHJ Rule Checker Agent: Use Cases",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "# AHJ Rule Checker Agent: Use Cases"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_use_cases_introduction",
+        "content": "## Introduction\nThe AHJ (Authority Having Jurisdiction) Rule Checker Agent is an indispensable tool in the solar installation process, ensuring that project designs and proposals comply with local building codes, zoning ordinances, and permitting requirements. This document outlines the primary use cases where this agent provides critical value, streamlining compliance and preventing project delays.",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "Introduction"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_use_cases_core_use_cases",
+        "content": "## Core Use Cases\n\n#",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "Core Use Cases"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_use_cases_1_pre-permit_design_compliance_verification",
+        "content": "## 1. Pre-Permit Design Compliance Verification\n*   **Scenario:** Before submitting a solar project design (planset) to a local building department or planning office for permitting, an installer needs to confirm it adheres to all relevant AHJ regulations.\n*   **Agent's Role:** The AHJ Rule Checker Agent ingests the planset, extracts key design parameters (e.g., system size, setback distances, roof structural details), identifies the relevant AHJ based on site location, and then automatically retrieves and cross-references the AHJ's codes and ordinances. It flags any non-compliant aspects.\n*   **Benefit:** Significantly reduces the risk of permit rejection, saving substantial time and money associated with resubmissions, design modifications, and potential fines. It provides an early warning system for compliance issues.\n\n#",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "1. Pre-Permit Design Compliance Verification"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_use_cases_2_automated_permit_application_preparation_support",
+        "content": "## 2. Automated Permit Application Preparation Support\n*   **Scenario:** Preparing a permit application requires precise adherence to AHJ-specific forms, data requirements, and code references.\n*   **Agent's Role:** By verifying the planset against AHJ rules, the agent ensures that all necessary information is present and correctly formatted according to the AHJ's standards. It can also highlight specific code sections that need to be referenced in the application.\n*   **Benefit:** Accelerates the preparation of accurate permit applications, minimizing errors and speeding up the approval timeline.\n\n#",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "2. Automated Permit Application Preparation Support"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_use_cases_3_design_optimization_for_ahj_compliance",
+        "content": "## 3. Design Optimization for AHJ Compliance\n*   **Scenario:** A solar designer wants to optimize a system's design (e.g., panel layout, inverter placement) while ensuring it remains compliant with AHJ regulations, especially regarding setbacks, height restrictions, or structural considerations.\n*   **Agent's Role:** The agent can be used iteratively during the design phase. Designers can submit preliminary designs, receive compliance feedback, and then adjust their designs to meet regulations without extensive manual research into local codes.\n*   **Benefit:** Empowers designers to create compliant and optimized systems more efficiently, avoiding costly late-stage design changes.\n\n#",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "3. Design Optimization for AHJ Compliance"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_use_cases_4_training_and_knowledge_base_development",
+        "content": "## 4. Training and Knowledge Base Development\n*   **Scenario:** New engineers, designers, or project managers need to quickly learn and understand the complex and varied AHJ regulations across different municipalities.\n*   **Agent's Role:** The agent's ability to retrieve and present specific AHJ rules in response to planset checks can serve as a valuable training tool. The generated compliance reports can also be used to build a knowledge base of common issues and best practices for different AHJs.\n*   **Benefit:** Accelerates the learning curve for new personnel and ensures a consistent understanding of compliance requirements across the organization.\n\n#",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "4. Training and Knowledge Base Development"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_use_cases_5_auditing_and_quality_assurance_for_code_adherence",
+        "content": "## 5. Auditing and Quality Assurance for Code Adherence\n*   **Scenario:** A solar company needs to periodically audit its completed projects or ongoing designs to ensure continuous adherence to evolving AHJ codes and ordinances.\n*   **Agent's Role:** The agent can be used to systematically review a batch of plansets against the latest AHJ rules, identifying any projects that might have fallen out of compliance due to code changes or oversight.\n*   **Benefit:** Maintains high standards of quality and code adherence across all projects, reducing long-term liability and ensuring customer safety and satisfaction.",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "5. Auditing and Quality Assurance for Code Adherence"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_use_cases_future_and_advanced_use_cases",
+        "content": "## Future and Advanced Use Cases\n\n#",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "Future and Advanced Use Cases"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_use_cases_1_predictive_code_change_analysis",
+        "content": "## 1. Predictive Code Change Analysis\n*   **Scenario:** Anticipating future changes in AHJ building codes or zoning ordinances and their potential impact on current or upcoming projects.\n*   **Agent's Role:** By continuously monitoring AHJ websites for policy updates, the agent could provide proactive alerts about impending code changes that might affect designs in progress.\n\n#",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "1. Predictive Code Change Analysis"
+        }
+    },
+    {
+        "chunk_id": "ahj_rule_checker_use_cases_2_automated_code_interpretation_for_complex_scenarios",
+        "content": "## 2. Automated Code Interpretation for Complex Scenarios\n*   **Scenario:** Providing AI-driven interpretation of complex or ambiguous code sections in the context of a specific solar design.\n*   **Agent's Role:** Leverage advanced LLM capabilities (potentially via the LLM Gateway) to offer nuanced explanations and recommendations for compliance in challenging design situations.",
+        "metadata": {
+            "agent_name": "ahj_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "2. Automated Code Interpretation for Complex Scenarios"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_api_docs__llm_gateway_agent_api_documentation",
+        "content": "# LLM Gateway Agent: API Documentation",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "api_docs.md",
+            "section_title": "# LLM Gateway Agent: API Documentation"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_api_docs_introduction",
+        "content": "## Introduction\nThis document details the API endpoints and data structures for interacting with the LLM Gateway Agent. This agent provides a centralized interface for all Large Language Model (LLM) and embedding generation services within the Solar AI Chatbot ecosystem, enabling dynamic model selection, prompt optimization, and consistent embedding generation.",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "api_docs.md",
+            "section_title": "Introduction"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_api_docs_base_url",
+        "content": "## Base URL\n`[Your API Base URL]/llm-gateway/v1`",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "api_docs.md",
+            "section_title": "Base URL"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_api_docs_authentication",
+        "content": "## Authentication\nAll API requests must be authenticated using an API key or OAuth token, passed in the `Authorization` header.\n`Authorization: Bearer YOUR_API_KEY_OR_TOKEN`",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "api_docs.md",
+            "section_title": "Authentication"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_api_docs_endpoints",
+        "content": "## Endpoints\n\n#",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "api_docs.md",
+            "section_title": "Endpoints"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_api_docs_1_generate_text_chat_completion",
+        "content": "## 1. Generate Text (Chat Completion)\n*   **Description:** Sends a prompt to the LLM Gateway for text generation or chat completion. The gateway dynamically selects the best LLM.\n*   **Endpoint:** `/generate-text`\n*   **Method:** `POST`\n*   **Request Body:**\n    ```json\n    {\n      \"agent_id\": \"string\",\n      \"prompt\": [\n        {\"role\": \"system\", \"content\": \"You are a helpful assistant.\"},\n        {\"role\": \"user\", \"content\": \"What is the capital of France?\"}\n      ],\n      \"model_preferences\": {\n        \"preferred_model\": \"gpt-4\" | \"gemini-pro\" | \"default\",\n        \"max_tokens\": 150,\n        \"temperature\": 0.7,\n        \"top_p\": 1.0,\n        \"stream\": false\n      },\n      \"metadata\": {\n        \"user_id\": \"uuid\",\n        \"session_id\": \"uuid\",\n        \"source\": \"chatbot_ui\"\n      }\n    }\n    ```\n    *   `agent_id` (string, required): Identifier of the agent making the request (e.g., \"utility_parser\", \"proposal_generator\"). Used for logging and potentially model routing.\n    *   `prompt` (array of objects, required): The conversation history or prompt messages in a standardized format.\n    *   `model_preferences` (object, optional): Preferences for model selection and generation parameters.\n        *   `preferred_model` (string, optional): Hint for a specific model. Gateway may override based on policy.\n        *   `max_tokens` (integer, optional): Maximum number of tokens to generate.\n        *   `temperature` (number, optional): Sampling temperature.\n        *   `top_p` (number, optional): Nucleus sampling parameter.\n        *   `stream` (boolean, optional): If true, response will be streamed.\n    *   `metadata` (object, optional): Additional contextual information.\n\n*   **Response (200 OK):**\n    ```json\n    {\n      \"status\": \"success\",\n      \"message\": \"Text generated successfully.\",\n      \"data\": {\n        \"generated_text\": \"The capital of France is Paris.\",\n        \"model_used\": \"gpt-4\",\n        \"token_usage\": {\n          \"prompt_tokens\": 15,\n          \"completion_tokens\": 7,\n          \"total_tokens\": 22\n        }\n      }\n    }\n    ```\n    *   `status` (string): \"success\" or \"error\".\n    *   `message` (string): A descriptive message.\n    *   `data` (object): The generated text and model details.\n\n#",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "api_docs.md",
+            "section_title": "1. Generate Text (Chat Completion)"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_api_docs_2_generate_embeddings",
+        "content": "## 2. Generate Embeddings\n*   **Description:** Generates vector embeddings for a given text input.\n*   **Endpoint:** `/generate-embeddings`\n*   **Method:** `POST`\n*   **Request Body:**\n    ```json\n    {\n      \"agent_id\": \"string\",\n      \"text\": \"string\" | [\"string\", \"string\"],\n      \"metadata\": {\n        \"user_id\": \"uuid\",\n        \"session_id\": \"uuid\",\n        \"source\": \"knowledge_base_ingestion\"\n      }\n    }\n    ```\n    *   `agent_id` (string, required): Identifier of the agent making the request.\n    *   `text` (string or array of strings, required): The text or list of texts to generate embeddings for.\n    *   `metadata` (object, optional): Additional contextual information.\n\n*   **Response (200 OK):**\n    ```json\n    {\n      \"status\": \"success\",\n      \"message\": \"Embeddings generated successfully.\",\n      \"data\": {\n        \"embeddings\": [\n          [0.123, 0.456, ..., 0.789],\n          [0.987, 0.654, ..., 0.321]\n        ],\n        \"model_used\": \"text-embedding-ada-002\",\n        \"token_usage\": {\n          \"prompt_tokens\": 20,\n          \"total_tokens\": 20\n        }\n      }\n    }\n    ```\n    *   `status` (string): \"success\" or \"error\".\n    *   `message` (string): A descriptive message.\n    *   `data` (object): The generated embeddings and model details.\n\n*   **Error Responses (Common to all endpoints):**\n    *   **400 Bad Request:** Invalid input or missing required fields.\n        ```json\n        {\n          \"status\": \"error\",\n          \"code\": \"INVALID_INPUT\",\n          \"message\": \"Invalid prompt format or missing agent_id.\"\n        }\n        ```\n    *   **401 Unauthorized:** Missing or invalid authentication credentials.\n        ```json\n        {\n          \"status\": \"error\",\n          \"code\": \"UNAUTHORIZED\",\n          \"message\": \"Authentication required or invalid credentials.\"\n        }\n        ```\n    *   **429 Too Many Requests:** Rate limit exceeded.\n        ```json\n        {\n          \"status\": \"error\",\n          \"code\": \"RATE_LIMIT_EXCEEDED\",\n          \"message\": \"Too many requests. Please try again later.\"\n        }\n        ```\n    *   **500 Internal Server Error:** An unexpected error occurred on the server or with the upstream LLM provider.\n        ```json\n        {\n          \"status\": \"error\",\n          \"code\": \"LLM_SERVICE_ERROR\",\n          \"message\": \"An error occurred with the LLM provider or internal gateway processing.\"\n        }\n        ```\n    *   **503 Service Unavailable:** No suitable LLM model or provider is currently available.\n        ```json\n        {\n          \"status\": \"error\",\n          \"code\": \"NO_LLM_AVAILABLE\",\n          \"message\": \"No LLM model could process the request at this time.\"\n        }\n        ```",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "api_docs.md",
+            "section_title": "2. Generate Embeddings"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_api_docs_data_models",
+        "content": "## Data Models\n\n#",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "api_docs.md",
+            "section_title": "Data Models"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_api_docs_message",
+        "content": "## Message\nStandardized format for prompt messages.\n```json\n{\n  \"role\": \"system\" | \"user\" | \"assistant\",\n  \"content\": \"string\"\n}\n```\n\n#",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "api_docs.md",
+            "section_title": "Message"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_api_docs_modelpreferences",
+        "content": "## ModelPreferences\nOptional parameters for LLM interaction.\n```json\n{\n  \"preferred_model\": \"string\",\n  \"max_tokens\": \"integer\",\n  \"temperature\": \"number\",\n  \"top_p\": \"number\",\n  \"stream\": \"boolean\"\n}\n```\n\n#",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "api_docs.md",
+            "section_title": "ModelPreferences"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_api_docs_tokenusage",
+        "content": "## TokenUsage\nDetails on token consumption.\n```json\n{\n  \"prompt_tokens\": \"integer\",\n  \"completion_tokens\": \"integer\",\n  \"total_tokens\": \"integer\"\n}\n```",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "api_docs.md",
+            "section_title": "TokenUsage"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_api_docs_error_codes",
+        "content": "## Error Codes\n*   `INVALID_INPUT`: The request body or parameters are malformed or invalid.\n*   `UNAUTHORIZED`: Authentication failed.\n*   `RATE_LIMIT_EXCEEDED`: The API rate limit has been reached.\n*   `LLM_SERVICE_ERROR`: An error occurred with the underlying LLM provider or during gateway processing.\n*   `NO_LLM_AVAILABLE`: No suitable LLM model could be found or was available to process the request.",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "api_docs.md",
+            "section_title": "Error Codes"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_api_docs_best_practices",
+        "content": "## Best Practices\n*   **Specify `agent_id`:** Always include a meaningful `agent_id` to help with logging, monitoring, and potential model routing policies.\n*   **Handle Errors Gracefully:** Implement robust error handling, especially for `LLM_SERVICE_ERROR` and `NO_LLM_AVAILABLE`, to provide fallback experiences to users.\n*   **Monitor Token Usage:** Keep an eye on `token_usage` in responses for cost optimization.\n*   **Experiment with `model_preferences`:** Use `model_preferences` to fine-tune LLM behavior for specific tasks, but be aware the gateway may override for system-wide optimization.",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "api_docs.md",
+            "section_title": "Best Practices"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_overview__llm_gateway_agent_overview",
+        "content": "# LLM Gateway Agent: Overview",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "overview.md",
+            "section_title": "# LLM Gateway Agent: Overview"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_overview_introduction",
+        "content": "## Introduction\nThe LLM Gateway Agent serves as the central intelligence hub within the Solar AI Chatbot system, orchestrating all interactions with Large Language Models (LLMs) and managing embedding generation across various agents. It acts as a unified interface, abstracting the complexities of different LLM providers and ensuring consistent, optimized, and resilient AI operations.",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "overview.md",
+            "section_title": "Introduction"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_overview_purpose",
+        "content": "## Purpose\nThe primary purpose of the LLM Gateway Agent is to provide a robust, flexible, and intelligent layer for managing all LLM-related functionalities. This includes dynamic model selection, prompt optimization, and centralized embedding services, thereby enhancing the overall performance, reliability, and cost-efficiency of the entire chatbot ecosystem. It ensures that individual agents can leverage the best available LLM for their specific tasks without needing to manage direct integrations.",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "overview.md",
+            "section_title": "Purpose"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_overview_key_capabilities",
+        "content": "## Key Capabilities\n*   **Centralized LLM Management:** Provides a single point of control for integrating and managing multiple LLM providers (e.g., OpenAI, Gemini, custom models).\n*   **Dynamic Model Switching:** Intelligently switches between different LLM models based on predefined criteria such as performance, cost, availability, or specific task requirements. This ensures optimal results and resilience against single-provider failures.\n*   **Prompt Structuring and Optimization:** Standardizes and optimizes prompts for various LLMs, adapting them to the specific nuances and best practices of each model to maximize output quality and relevance.\n*   **Embedding Generation Hub:** Serves as a central service for generating vector embeddings for all agents that require them, ensuring consistency and efficiency in knowledge representation for retrieval-augmented generation (RAG) or similarity searches.\n*   **API Abstraction:** Abstracts the underlying LLM APIs, allowing other agents to interact with a consistent interface regardless of the specific LLM being used.\n*   **Rate Limiting and Cost Management:** Implements mechanisms to manage API call rates and monitor costs across different LLM providers.\n*   **Error Handling and Fallback:** Provides robust error handling, including automatic retries and fallback to alternative models or providers in case of failures.",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "overview.md",
+            "section_title": "Key Capabilities"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_overview_how_it_works",
+        "content": "## How it Works\n1.  **Request Reception:** An agent (e.g., Utility Parser, Proposal Generator) sends a request to the LLM Gateway for text generation, prompt completion, or embedding creation.\n2.  **Model Selection:** The LLM Gateway evaluates the request, current system status, and configured policies to select the most appropriate LLM model and provider.\n3.  **Prompt Adaptation:** If the request is for text generation, the gateway structures and adapts the incoming prompt to the chosen LLM's specific requirements and optimal format.\n4.  **LLM Interaction:** The gateway sends the refined request to the selected LLM provider.\n5.  **Response Processing:** It receives the response from the LLM, performs any necessary post-processing (e.g., parsing, validation), and handles errors.\n6.  **Embedding Generation (if applicable):** For embedding requests, it sends the text to the designated embedding model and returns the generated vector.\n7.  **Output:** The processed result (generated text, embeddings, or error) is returned to the requesting agent.",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "overview.md",
+            "section_title": "How it Works"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_overview_integration",
+        "content": "## Integration\nThe LLM Gateway Agent is a foundational service that integrates with virtually all other agents within the Solar AI Chatbot. It acts as an intermediary for:\n*   **Content Generation:** For agents requiring dynamic text generation (e.g., explaining solar benefits, drafting proposal sections).\n*   **Natural Language Understanding (NLU):** For agents needing to interpret user queries or extract entities from text.\n*   **Knowledge Retrieval:** By providing embeddings for knowledge base articles, enabling efficient semantic search.\n*   **Agent Orchestration:** By facilitating communication and context sharing between agents through LLM interactions.",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "overview.md",
+            "section_title": "Integration"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_overview_benefits",
+        "content": "## Benefits\n*   **Flexibility:** Easily integrate new LLM models and providers without modifying individual agents.\n*   **Resilience:** Automatic fallback mechanisms ensure continuous operation even if one LLM provider experiences issues.\n*   **Performance Optimization:** Dynamic model selection ensures the best-performing or most cost-effective model is used for each task.\n*   **Consistency:** Standardized prompt engineering and embedding generation across the system.\n*   **Simplified Development:** Agents can focus on their core logic, delegating LLM interactions to the gateway.\n*   **Cost Efficiency:** Intelligent routing helps optimize LLM API costs.",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "overview.md",
+            "section_title": "Benefits"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_troubleshooting__llm_gateway_agent_troubleshooting",
+        "content": "# LLM Gateway Agent: Troubleshooting",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "troubleshooting.md",
+            "section_title": "# LLM Gateway Agent: Troubleshooting"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_troubleshooting_introduction",
+        "content": "## Introduction\nThis document provides guidance on common issues and troubleshooting steps for the LLM Gateway Agent. As a central component managing all LLM interactions and embedding generation, understanding how to diagnose and resolve problems is crucial for maintaining the overall stability and performance of the Solar AI Chatbot.",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "troubleshooting.md",
+            "section_title": "Introduction"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_troubleshooting_common_issues_and_solutions",
+        "content": "## Common Issues and Solutions\n\n#",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "troubleshooting.md",
+            "section_title": "Common Issues and Solutions"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_troubleshooting_1_llm_service_unavailable_or_responding_with_errors",
+        "content": "## 1. LLM Service Unavailable or Responding with Errors\n*   **Problem:** Requests to the LLM Gateway result in `500 Internal Server Error` (with `LLM_SERVICE_ERROR` code) or `503 Service Unavailable` (with `NO_LLM_AVAILABLE` code).\n*   **Possible Causes:**\n    *   **Upstream LLM Provider Downtime:** The external LLM service (e.g., OpenAI, Gemini) is experiencing an outage or degraded performance.\n    *   **Rate Limiting:** The LLM Gateway or the underlying LLM provider has hit its API rate limits.\n    *   **Invalid API Keys/Credentials:** The API keys configured for the LLM providers are incorrect or expired.\n    *   **Network Connectivity Issues:** The LLM Gateway cannot reach the external LLM provider APIs.\n    *   **No Suitable Model:** The gateway's internal logic failed to find an available or suitable model for the given request.\n*   **Solutions:**\n    *   **Check Provider Status:** Verify the status pages of the respective LLM providers (e.g., OpenAI Status, Google Cloud Status).\n    *   **Monitor Rate Limits:** Implement monitoring for API rate limits and adjust request patterns or increase quotas if necessary.\n    *   **Verify Credentials:** Ensure all LLM provider API keys and authentication tokens are correctly configured and valid.\n    *   **Network Diagnostics:** Check network connectivity from the LLM Gateway's host to the LLM provider endpoints.\n    *   **Review Gateway Logs:** Examine the LLM Gateway's logs for specific error messages from the upstream providers or internal routing failures.\n    *   **Configure Fallbacks:** Ensure the LLM Gateway is configured with fallback models or providers to automatically switch in case of primary service failure.\n\n#",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "troubleshooting.md",
+            "section_title": "1. LLM Service Unavailable or Responding with Errors"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_troubleshooting_2_poor_quality_or_irrelevant_llm_responses",
+        "content": "## 2. Poor Quality or Irrelevant LLM Responses\n*   **Problem:** The text generated by the LLM Gateway is not accurate, relevant, or of low quality.\n*   **Possible Causes:**\n    *   **Suboptimal Prompt:** The prompt sent to the LLM, even after gateway adaptation, is not well-structured or clear enough for the chosen model.\n    *   **Incorrect Model Selection:** The gateway might be selecting an LLM that is not best suited for the specific task (e.g., a smaller model for complex reasoning).\n    *   **Model Parameters:** `temperature`, `top_p`, or `max_tokens` parameters are not optimally configured for the task.\n    *   **Model Drift/Degradation:** The performance of the underlying LLM model has degraded over time.\n*   **Solutions:**\n    *   **Refine Prompts:** Experiment with different prompt structures and content. Use clear instructions, provide examples (few-shot prompting), and specify desired output formats.\n    *   **Adjust Model Preferences:** For specific `agent_id` requests, try adjusting `model_preferences` (e.g., `preferred_model`, `temperature`) to guide the gateway.\n    *   **A/B Test Models:** Utilize the gateway's capabilities to A/B test different LLM models or prompt variations to identify the best performers.\n    *   **Provide Feedback:** Implement a feedback loop to collect user ratings on response quality, which can inform model retraining or prompt optimization efforts.\n    *   **Review Training Data (if applicable):** If using fine-tuned models, ensure the training data is high-quality and relevant.\n\n#",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "troubleshooting.md",
+            "section_title": "2. Poor Quality or Irrelevant LLM Responses"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_troubleshooting_3_inconsistent_embeddings",
+        "content": "## 3. Inconsistent Embeddings\n*   **Problem:** Embeddings generated for similar texts are not consistent, leading to poor performance in semantic search or retrieval tasks.\n*   **Possible Causes:**\n    *   **Multiple Embedding Models:** Different embedding models are being used inconsistently across agents or over time.\n    *   **Text Preprocessing Inconsistencies:** The text sent for embedding is preprocessed differently before reaching the gateway.\n    *   **Embedding Model Updates:** The underlying embedding model has been updated, causing a shift in the embedding space.\n*   **Solutions:**\n    *   **Standardize Embedding Model:** Ensure the LLM Gateway is configured to use a single, consistent embedding model for all agents unless there's a specific, justified reason for variation.\n    *   **Standardize Text Preprocessing:** Ensure all text sent to `/generate-embeddings` undergoes consistent preprocessing (e.g., normalization, tokenization).\n    *   **Re-embed Data:** If an embedding model update occurs, consider re-embedding your entire knowledge base to maintain consistency.\n    *   **Monitor Embedding Quality:** Regularly evaluate the quality of generated embeddings using metrics relevant to your retrieval tasks.\n\n#",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "troubleshooting.md",
+            "section_title": "3. Inconsistent Embeddings"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_troubleshooting_4_slow_llm_response_times",
+        "content": "## 4. Slow LLM Response Times\n*   **Problem:** Requests to the LLM Gateway take too long to return a response.\n*   **Possible Causes:**\n    *   **High Latency from LLM Provider:** The external LLM service is slow to respond.\n    *   **Large `max_tokens`:** Requesting a very large number of `max_tokens` can increase generation time.\n    *   **Complex Prompts:** Very long or complex prompts require more processing time from the LLM.\n    *   **Gateway Overload:** The LLM Gateway itself is experiencing high load or resource constraints.\n*   **Solutions:**\n    *   **Optimize `max_tokens`:** Set `max_tokens` to the minimum required for the task.\n    *   **Simplify Prompts:** Where possible, simplify prompts without losing necessary context.\n    *   **Monitor Gateway Resources:** Check the LLM Gateway's host system for CPU, memory, and network bottlenecks. Scale resources if needed.\n    *   **Implement Streaming:** For user-facing applications, use the `stream: true` option in `generate-text` to provide a faster perceived response time.\n    *   **Asynchronous Processing:** For non-real-time tasks, consider asynchronous processing to avoid blocking user interactions.",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "troubleshooting.md",
+            "section_title": "4. Slow LLM Response Times"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_troubleshooting_reporting_issues",
+        "content": "## Reporting Issues\nWhen reporting an issue with the LLM Gateway Agent, please provide the following information:\n*   **Description of the problem:** What happened, and what did you expect to happen?\n*   **Steps to reproduce:** How can the issue be consistently replicated?\n*   **Error messages/codes:** Any specific error messages or HTTP status codes received from the gateway.\n*   **Request Payload:** (If sensitive, describe generally) The `agent_id`, `prompt`, or `text` sent to the gateway.\n*   **Timestamp:** When did the issue occur?\n*   **Any relevant logs:** (If accessible) Log entries from the LLM Gateway or the requesting agent.",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "troubleshooting.md",
+            "section_title": "Reporting Issues"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_use_cases__llm_gateway_agent_use_cases",
+        "content": "# LLM Gateway Agent: Use Cases",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "use_cases.md",
+            "section_title": "# LLM Gateway Agent: Use Cases"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_use_cases_introduction",
+        "content": "## Introduction\nThe LLM Gateway Agent is a critical component that centralizes and optimizes all interactions with Large Language Models (LLMs) and embedding services within the Solar AI Chatbot. This document outlines the key use cases where the LLM Gateway Agent provides significant value by enabling dynamic model management, prompt optimization, and consistent embedding generation.",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "use_cases.md",
+            "section_title": "Introduction"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_use_cases_core_use_cases",
+        "content": "## Core Use Cases\n\n#",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "use_cases.md",
+            "section_title": "Core Use Cases"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_use_cases_1_dynamic_llm_selection_for_optimal_performance_and_cost",
+        "content": "## 1. Dynamic LLM Selection for Optimal Performance and Cost\n*   **Scenario:** Different agents within the Solar AI Chatbot (e.g., Utility Parser, Proposal Generator, Customer Support Agent) require LLM capabilities for various tasks, each with unique performance, accuracy, and cost considerations.\n*   **Agent's Role:** The LLM Gateway dynamically selects the most appropriate LLM model (e.g., OpenAI's GPT-4 for complex reasoning, Gemini for creative text, a fine-tuned open-source model for specific domain tasks) based on the requesting agent's needs, current model performance metrics, and cost-effectiveness.\n*   **Benefit:** Ensures that each task is handled by the best-suited LLM, leading to improved response quality, faster processing, and optimized operational costs. It also provides resilience by allowing seamless switching to alternative models if a primary model is unavailable or underperforming.\n\n#",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "use_cases.md",
+            "section_title": "1. Dynamic LLM Selection for Optimal Performance and Cost"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_use_cases_2_centralized_prompt_engineering_and_adaptation",
+        "content": "## 2. Centralized Prompt Engineering and Adaptation\n*   **Scenario:** To achieve high-quality outputs from diverse LLMs, prompts often need to be structured and optimized differently for each model's specific characteristics and training data.\n*   **Agent's Role:** The LLM Gateway acts as a prompt engineering layer, taking a generic request from an agent and transforming it into an optimized, model-specific prompt. This includes adding system instructions, few-shot examples, or adjusting formatting to maximize the chosen LLM's effectiveness.\n*   **Benefit:** Reduces the burden on individual agents to manage prompt variations, ensures consistent prompt quality across the system, and allows for rapid experimentation and deployment of new prompt strategies without code changes in downstream agents.\n\n#",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "use_cases.md",
+            "section_title": "2. Centralized Prompt Engineering and Adaptation"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_use_cases_3_unified_embedding_generation_for_knowledge_retrieval",
+        "content": "## 3. Unified Embedding Generation for Knowledge Retrieval\n*   **Scenario:** Multiple agents require text embeddings for tasks like semantic search in knowledge bases (RAG), similarity matching, or clustering. Maintaining consistent embedding models and processes across agents can be complex.\n*   **Agent's Role:** The LLM Gateway provides a centralized service for generating vector embeddings. Agents send text to the gateway, which then uses a designated, consistent embedding model to produce high-quality vector representations.\n*   **Benefit:** Ensures uniformity in embedding space, which is crucial for effective knowledge retrieval and cross-agent understanding. It simplifies the architecture by abstracting embedding model management and allows for easy updates or changes to the embedding strategy.\n\n#",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "use_cases.md",
+            "section_title": "3. Unified Embedding Generation for Knowledge Retrieval"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_use_cases_4_robust_error_handling_and_fallback_mechanisms",
+        "content": "## 4. Robust Error Handling and Fallback Mechanisms\n*   **Scenario:** LLM APIs can experience downtime, rate limits, or return unexpected errors, which can disrupt the chatbot's operations.\n*   **Agent's Role:** The LLM Gateway implements comprehensive error handling, including automatic retries, intelligent back-off strategies, and fallback to alternative LLM providers or models if a primary service fails.\n*   **Benefit:** Enhances the overall reliability and availability of the Solar AI Chatbot, minimizing service interruptions and ensuring a smoother user experience even when external LLM services encounter issues.\n\n#",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "use_cases.md",
+            "section_title": "4. Robust Error Handling and Fallback Mechanisms"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_use_cases_5_ab_testing_and_performance_monitoring_of_llms",
+        "content": "## 5. A/B Testing and Performance Monitoring of LLMs\n*   **Scenario:** Developers need to evaluate the performance of new LLM models or prompt variations in a live environment to make data-driven decisions about their deployment.\n*   **Agent's Role:** The LLM Gateway can route a percentage of requests to experimental models or prompts, collect performance metrics (e.g., latency, quality scores), and provide a framework for A/B testing.\n*   **Benefit:** Facilitates continuous improvement of the chatbot's AI capabilities by enabling systematic evaluation and optimization of LLM interactions.",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "use_cases.md",
+            "section_title": "5. A/B Testing and Performance Monitoring of LLMs"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_use_cases_future_and_advanced_use_cases",
+        "content": "## Future and Advanced Use Cases\n\n#",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "use_cases.md",
+            "section_title": "Future and Advanced Use Cases"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_use_cases_1_personalized_llm_experiences",
+        "content": "## 1. Personalized LLM Experiences\n*   **Scenario:** Tailoring LLM responses based on individual user preferences, historical interactions, or specific customer segments.\n*   **Agent's Role:** The LLM Gateway could incorporate user profiles and context to dynamically adjust model selection or prompt parameters for a more personalized interaction.\n\n#",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "use_cases.md",
+            "section_title": "1. Personalized LLM Experiences"
+        }
+    },
+    {
+        "chunk_id": "llm_gateway_use_cases_2_multi-modal_llm_integration",
+        "content": "## 2. Multi-Modal LLM Integration\n*   **Scenario:** As LLMs evolve to handle multi-modal inputs (e.g., images, audio), the gateway could extend its capabilities to process and route these complex requests to appropriate multi-modal models.\n*   **Agent's Role:** Act as a router and pre-processor for multi-modal inputs, ensuring they are correctly formatted and sent to the most capable LLM.",
+        "metadata": {
+            "agent_name": "llm_gateway",
+            "source_document": "use_cases.md",
+            "section_title": "2. Multi-Modal LLM Integration"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_api_docs__utility_form_finder_agent_api_documentation",
+        "content": "# Utility Form Finder Agent: API Documentation",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "api_docs.md",
+            "section_title": "# Utility Form Finder Agent: API Documentation"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_api_docs_introduction",
+        "content": "## Introduction\nThis document provides a comprehensive overview of the API endpoints and data structures used to interact with the Utility Form Finder Agent. This agent is designed to automate the identification and retrieval of specific utility forms required for solar installation projects.",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "api_docs.md",
+            "section_title": "Introduction"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_api_docs_base_url",
+        "content": "## Base URL\n`[Your API Base URL]/utility-form-finder/v1`",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "api_docs.md",
+            "section_title": "Base URL"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_api_docs_authentication",
+        "content": "## Authentication\nAll API requests must be authenticated using an API key or OAuth token, passed in the `Authorization` header.\n`Authorization: Bearer YOUR_API_KEY_OR_TOKEN`",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "api_docs.md",
+            "section_title": "Authentication"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_api_docs_endpoints",
+        "content": "## Endpoints\n\n#",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "api_docs.md",
+            "section_title": "Endpoints"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_api_docs_1_find_utility_forms",
+        "content": "## 1. Find Utility Forms\n*   **Description:** Locates and retrieves links to relevant utility forms based on a site address and optional form type.\n*   **Endpoint:** `/find-forms`\n*   **Method:** `POST`\n*   **Request Body:**\n    ```json\n    {\n      \"site_location\": {\n        \"address\": \"string\",\n        \"city\": \"string\",\n        \"state\": \"string\",\n        \"zip_code\": \"string\"\n      },\n      \"form_types\": [\"interconnection_application\", \"net_metering_agreement\", \"rebate_form\", \"permit_supplement\"],\n      \"metadata\": {\n        \"user_id\": \"uuid\",\n        \"session_id\": \"uuid\",\n        \"source\": \"chatbot_ui\"\n      }\n    }\n    ```\n    *   `site_location` (object, required): Detailed site location information.\n        *   `address` (string, required): Street address.\n        *   `city` (string, required): City.\n        *   `state` (string, required): State (e.g., \"CA\").\n        *   `zip_code` (string, required): Zip code.\n    *   `form_types` (array of strings, optional): A list of specific form types to search for. If omitted, the agent will search for common solar-related forms.\n        *   `interconnection_application`: Form to apply for connecting a solar system to the grid.\n        *   `net_metering_agreement`: Agreement for net metering.\n        *   `rebate_form`: Application for utility-specific rebates.\n        *   `permit_supplement`: Supplemental forms for local permits.\n    *   `metadata` (object, optional): Additional contextual information.\n\n*   **Response (200 OK):**\n    ```json\n    {\n      \"status\": \"success\",\n      \"message\": \"Utility forms found successfully.\",\n      \"data\": {\n        \"utility_provider\": {\n          \"name\": \"Local Electric Co.\",\n          \"service_area\": \"City, State\"\n        },\n        \"found_forms\": [\n          {\n            \"form_name\": \"Residential Interconnection Application\",\n            \"form_type\": \"interconnection_application\",\n            \"url\": \"https://www.localelectric.com/forms/res-interconnection-app.pdf\",\n            \"description\": \"Application for connecting residential solar systems to the grid.\",\n            \"last_updated\": \"2023-08-15\"\n          },\n          {\n            \"form_name\": \"Net Metering Agreement Form\",\n            \"form_type\": \"net_metering_agreement\",\n            \"url\": \"https://www.localelectric.com/forms/net-metering-agreement.pdf\",\n            \"description\": \"Agreement for net metering services.\",\n            \"last_updated\": \"2023-07-01\"\n          }\n        ],\n        \"unfound_form_types\": [\"rebate_form\"],\n        \"summary\": \"Found 2 forms for Local Electric Co. 'Rebate Form' not found.\"\n      }\n    }\n    ```\n    *   `status` (string): \"success\" or \"error\".\n    *   `message` (string): A descriptive message.\n    *   `data` (object): The results of the form search.\n\n*   **Error Responses:**\n    *   **400 Bad Request:** Invalid input or missing required fields.\n        ```json\n        {\n          \"status\": \"error\",\n          \"code\": \"INVALID_INPUT\",\n          \"message\": \"Invalid site_location or form_types provided.\"\n        }\n        ```\n    *   **401 Unauthorized:** Missing or invalid authentication credentials.\n        ```json\n        {\n          \"status\": \"error\",\n          \"code\": \"UNAUTHORIZED\",\n          \"message\": \"Authentication required or invalid credentials.\"\n        }\n        ```\n    *   **404 Not Found:** The utility provider for the given address could not be identified.\n        ```json\n        {\n          \"status\": \"error\",\n          \"code\": \"UTILITY_NOT_FOUND\",\n          \"message\": \"Could not identify a utility provider for the provided site location.\"\n        }\n        ```\n    *   **422 Unprocessable Entity:** The agent failed to find any forms for the identified utility or specific form types.\n        ```json\n        {\n          \"status\": \"error\",\n          \"code\": \"FORMS_NOT_DISCOVERED\",\n          \"message\": \"No relevant forms could be discovered for the identified utility or specified form types.\"\n        }\n        ```\n    *   **500 Internal Server Error:** An unexpected error occurred on the server.\n        ```json\n        {\n          \"status\": \"error\",\n          \"code\": \"INTERNAL_SERVER_ERROR\",\n          \"message\": \"An unexpected error occurred. Please try again later.\"\n        }\n        ```",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "api_docs.md",
+            "section_title": "1. Find Utility Forms"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_api_docs_data_models",
+        "content": "## Data Models\n\n#",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "api_docs.md",
+            "section_title": "Data Models"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_api_docs_sitelocation",
+        "content": "## SiteLocation\nDetails about the installation site.\n```json\n{\n  \"address\": \"string\",\n  \"city\": \"string\",\n  \"state\": \"string\",\n  \"zip_code\": \"string\"\n}\n```\n\n#",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "api_docs.md",
+            "section_title": "SiteLocation"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_api_docs_foundform",
+        "content": "## FoundForm\nDetails of a discovered utility form.\n```json\n{\n  \"form_name\": \"string\",\n  \"form_type\": \"string\",\n  \"url\": \"string\",\n  \"description\": \"string\",\n  \"last_updated\": \"YYYY-MM-DD\"\n}\n```",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "api_docs.md",
+            "section_title": "FoundForm"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_api_docs_error_codes",
+        "content": "## Error Codes\n*   `INVALID_INPUT`: The request body or parameters are malformed or invalid.\n*   `UNAUTHORIZED`: Authentication failed.\n*   `UTILITY_NOT_FOUND`: The utility provider for the given address could not be identified.\n*   `FORMS_NOT_DISCOVERED`: No relevant forms could be found for the identified utility or specified types.\n*   `INTERNAL_SERVER_ERROR`: A generic server-side error.",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "api_docs.md",
+            "section_title": "Error Codes"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_api_docs_best_practices",
+        "content": "## Best Practices\n*   **Provide Complete Site Location:** Always include a full and accurate `site_location` to ensure correct utility identification.\n*   **Specify `form_types`:** If you are looking for specific forms, provide `form_types` to narrow down the search and improve accuracy.\n*   **Handle `FORMS_NOT_DISCOVERED`:** Implement logic to handle cases where forms cannot be found, potentially suggesting manual search or alternative approaches to the user.\n*   **Monitor Utility Websites:** Be aware that utility websites and form URLs can change, which might affect the agent's ability to find forms.",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "api_docs.md",
+            "section_title": "Best Practices"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_overview__utility_form_finder_agent_overview",
+        "content": "# Utility Form Finder Agent: Overview",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "overview.md",
+            "section_title": "# Utility Form Finder Agent: Overview"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_overview_introduction",
+        "content": "## Introduction\nThe Utility Form Finder Agent is a specialized component within the Solar AI Chatbot system, designed to automate the identification and retrieval of specific utility forms required for solar installation projects. This agent streamlines a critical administrative step by intelligently navigating utility websites to locate the correct interconnection, permitting, or rebate forms based on a given site's utility provider.",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "overview.md",
+            "section_title": "Introduction"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_overview_purpose",
+        "content": "## Purpose\nThe primary purpose of the Utility Form Finder Agent is to eliminate the manual, time-consuming, and often error-prone process of searching for the appropriate utility forms. By providing a quick and accurate solution for form discovery, it accelerates the pre-installation phase of solar projects, reduces administrative overhead, and ensures that installers have the correct documentation for submission.",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "overview.md",
+            "section_title": "Purpose"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_overview_key_capabilities",
+        "content": "## Key Capabilities\n*   **Address-Based Utility Identification:** Extracts site addresses from utility bills or other documents and accurately identifies the corresponding local utility provider.\n*   **Automated Web Navigation & Scraping:** Intelligently navigates the identified utility's website, using advanced web scraping and search techniques to locate relevant solar-related forms.\n*   **Form Type Identification:** Distinguishes between various types of forms (e.g., interconnection agreements, net metering applications, rebate forms, permit applications) to ensure the correct document is found.\n*   **Direct Link Retrieval:** Provides direct links to downloadable forms (e.g., PDF) or to the specific web pages where forms can be accessed or filled out online.\n*   **Information Extraction for Form Pre-fill (Future):** (Potential future capability) Extracts data from the utility bill to pre-fill sections of the identified forms, further reducing manual effort.\n*   **Error Handling for Form Discovery:** Manages scenarios where forms are difficult to find, providing clear indications or alternative suggestions.",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "overview.md",
+            "section_title": "Key Capabilities"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_overview_how_it_works",
+        "content": "## How it Works\n1.  **Input:** A utility bill or a site address is provided to the Utility Form Finder Agent.\n2.  **Address Extraction & Utility Identification:** The agent extracts the site address (if not provided) and uses it to determine the specific local utility provider.\n3.  **Utility Website Access:** The agent accesses the official website of the identified utility provider.\n4.  **Form Search & Discovery:** Using a combination of keyword searches, navigation patterns, and potentially AI-driven content analysis, the agent searches for solar-related forms. It prioritizes common forms like interconnection applications.\n5.  **Link Retrieval:** Once the relevant form(s) are identified, the agent extracts the direct URL to the form document (e.g., PDF) or the web page hosting the form.\n6.  **Output:** The agent returns the links to the discovered forms, along with their descriptions.",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "overview.md",
+            "section_title": "How it Works"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_overview_integration",
+        "content": "## Integration\nThe Utility Form Finder Agent is designed to integrate seamlessly within the Solar AI Chatbot ecosystem, particularly with:\n*   **Utility Parser Agent:** Receives structured address information from the Utility Parser Agent.\n*   **Permitting & Interconnection Agents:** Provides the necessary forms for these agents to complete and submit applications.\n*   **Project Management Systems:** Updates project tasks with links to required forms.",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "overview.md",
+            "section_title": "Integration"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_overview_benefits",
+        "content": "## Benefits\n*   **Time Savings:** Drastically reduces the time spent manually searching for utility-specific forms.\n*   **Accuracy:** Ensures the correct and most up-to-date forms are identified, preventing submission errors.\n*   **Efficiency:** Automates a repetitive and often frustrating administrative task.\n*   **Reduced Frustration:** Eliminates the need for installers and project managers to navigate complex utility websites.\n*   **Accelerated Project Timelines:** Speeds up the pre-installation and permitting phases of solar projects.\n*   **Scalability:** Efficiently finds forms for projects across numerous utility jurisdictions.",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "overview.md",
+            "section_title": "Benefits"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_troubleshooting__utility_form_finder_agent_troubleshooting",
+        "content": "# Utility Form Finder Agent: Troubleshooting",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "troubleshooting.md",
+            "section_title": "# Utility Form Finder Agent: Troubleshooting"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_troubleshooting_introduction",
+        "content": "## Introduction\nThis document provides guidance on common issues and troubleshooting steps for the Utility Form Finder Agent. As a critical tool for locating utility-specific forms, understanding how to diagnose and resolve problems is essential for maintaining efficient solar project workflows.",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "troubleshooting.md",
+            "section_title": "Introduction"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_troubleshooting_common_issues_and_solutions",
+        "content": "## Common Issues and Solutions\n\n#",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "troubleshooting.md",
+            "section_title": "Common Issues and Solutions"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_troubleshooting_1_utility_provider_not_identified_or_incorrectly_identified",
+        "content": "## 1. Utility Provider Not Identified or Incorrectly Identified\n*   **Problem:** The agent fails to identify the utility provider for a given site address, or identifies the wrong one.\n*   **Possible Causes:**\n    *   **Incomplete/Inaccurate Address:** The `site_location` provided in the request is missing critical details (e.g., zip code), contains typos, or is ambiguous.\n    *   **Outdated Service Area Data:** The agent's internal mapping of utility service areas is not current.\n    *   **New Utility/Service Area:** A new utility or service area has been established that the agent is not yet aware of.\n*   **Solutions:**\n    *   **Verify Address Accuracy:** Ensure the `site_location` provided is complete and accurate, including street address, city, state, and zip code.\n    *   **Manual Utility Specification (Future):** (Potential future capability) Allow for explicit specification of the utility provider if it's known and the agent struggles to identify it.\n    *   **Update Service Area Data:** Report any identified inaccuracies or missing utility service areas to the development team for updates to the agent's internal data.\n\n#",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "troubleshooting.md",
+            "section_title": "1. Utility Provider Not Identified or Incorrectly Identified"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_troubleshooting_2_forms_not_discovered_for_identified_utility",
+        "content": "## 2. Forms Not Discovered for Identified Utility\n*   **Problem:** The agent successfully identifies the utility but returns `FORMS_NOT_DISCOVERED` or an empty list of `found_forms`.\n*   **Possible Causes:**\n    *   **Utility Website Changes:** The utility's website structure, navigation, or the location of its forms has changed, breaking the agent's web scraping or search logic.\n    *   **Website Blocking:** The utility's website has implemented measures (e.g., CAPTCHAs, IP blocking) to prevent automated scraping.\n    *   **Non-Standard Form Naming:** The forms are named in an unusual way that the agent's keyword search or AI models don't recognize.\n    *   **Forms Not Online:** Some utilities, especially smaller ones, may not publish all their forms online or require direct contact.\n    *   **Specific Form Type Not Found:** The requested `form_types` are too specific or do not exist for that utility.\n*   **Solutions:**\n    *   **Review Utility Website Manually:** If forms are not found, a manual check of the utility's website may be necessary to understand the current structure and form locations.\n    *   **Update Scraping Logic:** Report broken scraping logic or new website structures to the development team for updates to the web navigation and scraping modules.\n    *   **Broaden Search:** If specific `form_types` were provided, try omitting them or using broader terms to see if any forms are discovered.\n    *   **Alternative Discovery Methods:** For utilities that block scraping or don't publish forms online, consider integrating with other data sources or providing instructions for manual retrieval.\n\n#",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "troubleshooting.md",
+            "section_title": "2. Forms Not Discovered for Identified Utility"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_troubleshooting_3_incorrect_form_links_or_outdated_forms",
+        "content": "## 3. Incorrect Form Links or Outdated Forms\n*   **Problem:** The agent returns links to forms that are incorrect, lead to broken pages, or are outdated versions.\n*   **Possible Causes:**\n    *   **Utility Website Updates:** The utility has moved or updated its forms, and the agent's cached links or scraping logic are not yet refreshed.\n    *   **Dynamic Content:** The form links are generated dynamically, making them difficult for the agent to consistently capture.\n*   **Solutions:**\n    *   **Regular Link Validation:** Implement a system to periodically validate the URLs of discovered forms to ensure they are still active and point to the correct documents.\n    *   **Version Control for Forms:** If possible, try to extract version numbers or last updated dates from forms to ensure the latest version is always retrieved.\n    *   **Feedback Mechanism:** Allow users to report incorrect or outdated links, providing valuable data for agent improvement.\n\n#",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "troubleshooting.md",
+            "section_title": "3. Incorrect Form Links or Outdated Forms"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_troubleshooting_4_slow_form_discovery_times",
+        "content": "## 4. Slow Form Discovery Times\n*   **Problem:** The agent takes an unusually long time to find forms.\n*   **Possible Causes:**\n    *   **Complex Website Navigation:** The utility's website requires many steps or complex interactions to reach the forms section.\n    *   **High Website Latency:** The utility's website itself is slow to respond.\n    *   **Agent Resource Constraints:** The server running the agent is experiencing performance bottlenecks.\n*   **Solutions:**\n    *   **Optimize Web Navigation:** Refine the agent's navigation paths and search strategies for frequently accessed utilities.\n    *   **Cache Results:** Implement caching for frequently requested utility forms to reduce repeated web scraping.\n    *   **Monitor Agent Resources:** Check the agent's host system for CPU, memory, and network bottlenecks. Scale resources if needed.\n    *   **Asynchronous Processing:** For non-real-time requests, consider asynchronous processing to avoid blocking user interactions.",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "troubleshooting.md",
+            "section_title": "4. Slow Form Discovery Times"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_troubleshooting_reporting_issues",
+        "content": "## Reporting Issues\nWhen reporting an issue with the Utility Form Finder Agent, please provide the following information:\n*   **Description of the problem:** What happened, and what did you expect to happen?\n*   **Steps to reproduce:** How can the issue be consistently replicated?\n*   **Error messages/codes:** Any specific error messages or HTTP status codes received.\n*   **Input Data:** The `site_location` and `form_types` provided in the request.\n*   **Identified Utility:** The utility provider the agent attempted to find forms for (if identified).\n*   **Timestamp:** When did the issue occur?\n*   **Any relevant logs:** (If accessible) Log entries from the agent or your application.",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "troubleshooting.md",
+            "section_title": "Reporting Issues"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_use_cases__utility_form_finder_agent_use_cases",
+        "content": "# Utility Form Finder Agent: Use Cases",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "use_cases.md",
+            "section_title": "# Utility Form Finder Agent: Use Cases"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_use_cases_introduction",
+        "content": "## Introduction\nThe Utility Form Finder Agent is a crucial tool for streamlining the administrative aspects of solar installation projects. By automating the discovery of utility-specific forms, it addresses several key challenges in the pre-installation and permitting phases. This document outlines the primary use cases where this agent provides significant value.",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "use_cases.md",
+            "section_title": "Introduction"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_use_cases_core_use_cases",
+        "content": "## Core Use Cases\n\n#",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "use_cases.md",
+            "section_title": "Core Use Cases"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_use_cases_1_expedited_interconnection_application_preparation",
+        "content": "## 1. Expedited Interconnection Application Preparation\n*   **Scenario:** A solar installer needs to submit an interconnection application to the local utility for a new solar project. Finding the correct, most up-to-date form can be a time-consuming and frustrating process, as utility websites vary widely.\n*   **Agent's Role:** The Utility Form Finder Agent takes the site address (or extracts it from a utility bill) and, after identifying the utility, navigates its website to locate the specific interconnection application form. It then provides a direct link to download the form or to the online portal.\n*   **Benefit:** Drastically reduces the time and effort required to find the correct interconnection forms, accelerating the application process and preventing delays caused by using outdated or incorrect documents.\n\n#",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "use_cases.md",
+            "section_title": "1. Expedited Interconnection Application Preparation"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_use_cases_2_streamlined_permitting_document_collection",
+        "content": "## 2. Streamlined Permitting Document Collection\n*   **Scenario:** Beyond interconnection, many utilities require specific forms for local permitting, net metering, or other regulatory approvals. These forms can be hard to find and often buried deep within utility websites.\n*   **Agent's Role:** The agent can be queried for various form types (e.g., \"net metering application,\" \"permit application supplement\") for a given utility. It then intelligently searches and retrieves the relevant documents.\n*   **Benefit:** Centralizes the discovery of all necessary utility-related forms for permitting, ensuring a complete and accurate submission package, and reducing the risk of rejections due to missing paperwork.\n\n#",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "use_cases.md",
+            "section_title": "2. Streamlined Permitting Document Collection"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_use_cases_3_automated_rebate_and_incentive_form_discovery",
+        "content": "## 3. Automated Rebate and Incentive Form Discovery\n*   **Scenario:** Customers are often interested in utility-specific rebates or incentives for solar installations. Finding the application forms and guidelines for these programs can be complex.\n*   **Agent's Role:** The agent can be used to locate forms related to utility rebate programs, providing installers and sales teams with quick access to the necessary documentation to help customers apply for financial incentives.\n*   **Benefit:** Enhances customer satisfaction by making it easier to access and apply for available financial incentives, potentially increasing solar adoption rates.\n\n#",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "use_cases.md",
+            "section_title": "3. Automated Rebate and Incentive Form Discovery"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_use_cases_4_onboarding_new_project_managers_and_installers",
+        "content": "## 4. Onboarding New Project Managers and Installers\n*   **Scenario:** New team members need to quickly get up to speed on the specific forms required by various utilities in different service territories.\n*   **Agent's Role:** The Utility Form Finder Agent serves as an instant knowledge base for form discovery. New personnel can quickly find any required form without extensive training on navigating numerous utility websites.\n*   **Benefit:** Accelerates the onboarding process, reduces training overhead, and ensures that all team members can efficiently locate critical project documentation.\n\n#",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "use_cases.md",
+            "section_title": "4. Onboarding New Project Managers and Installers"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_use_cases_5_maintaining_an_up-to-date_form_repository",
+        "content": "## 5. Maintaining an Up-to-Date Form Repository\n*   **Scenario:** Utility forms and their associated guidelines are frequently updated. Manually tracking these changes across many utilities is impractical.\n*   **Agent's Role:** The agent can be periodically run to re-verify the availability and version of forms, alerting users to updates or changes in form locations.\n*   **Benefit:** Ensures that the organization always uses the most current forms, preventing rejections due to outdated submissions and maintaining compliance.",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "use_cases.md",
+            "section_title": "5. Maintaining an Up-to-Date Form Repository"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_use_cases_future_and_advanced_use_cases",
+        "content": "## Future and Advanced Use Cases\n\n#",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "use_cases.md",
+            "section_title": "Future and Advanced Use Cases"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_use_cases_1_form_pre-filling_and_submission",
+        "content": "## 1. Form Pre-filling and Submission\n*   **Scenario:** Automating the entire form-filling process using data extracted from utility bills and other project documents.\n*   **Agent's Role:** Integrate with document generation tools to pre-populate forms with extracted data and potentially even facilitate electronic submission to utility portals.\n\n#",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "use_cases.md",
+            "section_title": "1. Form Pre-filling and Submission"
+        }
+    },
+    {
+        "chunk_id": "utility_form_finder_use_cases_2_multi-utility_form_bundling",
+        "content": "## 2. Multi-Utility Form Bundling\n*   **Scenario:** For projects spanning multiple utility jurisdictions or requiring several forms from a single utility, bundling all relevant forms into a single, organized package.\n*   **Agent's Role:** Collect all identified forms and present them as a consolidated package for easy download and review.",
+        "metadata": {
+            "agent_name": "utility_form_finder",
+            "source_document": "use_cases.md",
+            "section_title": "2. Multi-Utility Form Bundling"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_api_docs__utility_parser_agent_api_documentation",
+        "content": "# Utility Parser Agent: API Documentation",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "api_docs.md",
+            "section_title": "# Utility Parser Agent: API Documentation"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_api_docs_introduction",
+        "content": "## Introduction\nThis document provides a comprehensive overview of the API endpoints and data structures used to interact with the Utility Parser Agent. The agent is designed to receive utility bill data, process it, and return structured information for further use within the Solar AI Chatbot ecosystem.",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "api_docs.md",
+            "section_title": "Introduction"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_api_docs_base_url",
+        "content": "## Base URL\n`[Your API Base URL]/utility-parser/v1`",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "api_docs.md",
+            "section_title": "Base URL"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_api_docs_authentication",
+        "content": "## Authentication\nAll API requests must be authenticated using an API key or OAuth token, passed in the `Authorization` header.\n\n#",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "api_docs.md",
+            "section_title": "Authentication"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_api_docs_request_headers",
+        "content": "## Request Headers\n*   `Authorization`: `Bearer YOUR_API_KEY_OR_TOKEN` (string, required) - Your authentication token.\n*   `Content-Type`: `multipart/form-data` or `application/json` (string, required) - Specifies the format of the request body.\n*   `X-Request-ID`: `uuid` (string, optional) - A unique identifier for the request, useful for tracing.\n\n#",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "api_docs.md",
+            "section_title": "Request Headers"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_api_docs_response_headers",
+        "content": "## Response Headers\n*   `Content-Type`: `application/json` (string) - The format of the response body.\n*   `X-Request-ID`: `uuid` (string) - The unique identifier for the request, echoed back.\n*   `X-RateLimit-Limit`: `integer` (string) - The maximum number of requests allowed in a period.\n*   `X-RateLimit-Remaining`: `integer` (string) - The number of requests remaining in the current period.\n*   `X-RateLimit-Reset`: `timestamp` (string) - The time at which the current rate limit period will reset.",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "api_docs.md",
+            "section_title": "Response Headers"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_api_docs_endpoints",
+        "content": "## Endpoints\n\n#",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "api_docs.md",
+            "section_title": "Endpoints"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_api_docs_1_parse_utility_bill",
+        "content": "## 1. Parse Utility Bill\n*   **Description:** Submits a utility bill for parsing and extracts relevant data.\n*   **Endpoint:** `/parse`\n*   **Method:** `POST`\n*   **Request Body:**\n    *   `Content-Type: multipart/form-data` for file uploads.\n    *   `Content-Type: application/json` for base64 encoded files or direct text input.\n\n    ```json\n    {\n      \"file_type\": \"pdf\" | \"image\" | \"text\",\n      \"file_content\": \"base64_encoded_file_or_raw_text\",\n      \"metadata\": {\n        \"user_id\": \"uuid\",\n        \"session_id\": \"uuid\",\n        \"source\": \"chatbot_ui\"\n      }\n    }\n    ```\n    *   `file_type` (string, required): The type of the utility bill file. Supported types include `pdf`, `image` (for JPG, PNG), and `text` (for raw text content).\n    *   `file_content` (string, required): The base64 encoded content of the file or the raw text content. Max file size: 10MB.\n    *   `metadata` (object, optional): Additional contextual information for logging and tracking.\n        *   `user_id` (string, uuid): Identifier for the end-user initiating the request.\n        *   `session_id` (string, uuid): Identifier for the current user session.\n        *   `source` (string): Origin of the request (e.g., \"chatbot_ui\", \"api_client\").\n\n*   **Response (200 OK):**\n    ```json\n    {\n      \"status\": \"success\",\n      \"message\": \"Utility bill parsed successfully.\",\n      \"data\": {\n        \"customer_info\": {\n          \"name\": \"John Doe\",\n          \"address\": \"123 Solar St, Sun City, CA 90210\",\n          \"account_number\": \"123456789\"\n        },\n        \"utility_provider\": {\n          \"name\": \"BrightEnergy\",\n          \"service_address\": \"123 Solar St, Sun City, CA 90210\"\n        },\n        \"billing_period\": {\n          \"start_date\": \"2023-01-01\",\n          \"end_date\": \"2023-01-31\",\n          \"days\": 31\n        },\n        \"consumption_data\": {\n          \"total_kwh\": 1250,\n          \"peak_demand_kw\": 15,\n          \"off_peak_kwh\": 800,\n          \"on_peak_kwh\": 450\n        },\n        \"cost_data\": {\n          \"total_bill_amount\": 250.75,\n          \"cost_per_kwh\": 0.20,\n          \"generation_charges\": 180.00,\n          \"delivery_charges\": 70.75,\n          \"taxes_fees\": 0.00\n        },\n        \"rate_structure\": {\n          \"plan_name\": \"Residential Time-of-Use\",\n          \"details\": \"Peak: 2-7 PM, Off-Peak: All other times\"\n        },\n        \"extracted_text\": \"Full text extracted from the utility bill...\"\n      }\n    }\n    ```\n    *   `status` (string): \"success\" or \"error\".\n    *   `message` (string): A descriptive message.\n    *   `data` (object): The structured utility bill information.\n\n*   **Error Responses:**\n    *   **400 Bad Request:** Invalid input or missing required fields.\n        ```json\n        {\n          \"status\": \"error\",\n          \"code\": \"INVALID_INPUT\",\n          \"message\": \"Invalid file type or content provided.\"\n        }\n        ```\n    *   **401 Unauthorized:** Missing or invalid authentication credentials.\n        ```json\n        {\n          \"status\": \"error\",\n          \"code\": \"UNAUTHORIZED\",\n          \"message\": \"Authentication required or invalid credentials.\"\n        }\n        ```\n    *   **422 Unprocessable Entity:** The agent failed to extract meaningful data from the provided bill.\n        ```json\n        {\n          \"status\": \"error\",\n          \"code\": \"PARSING_FAILED\",\n          \"message\": \"Could not extract sufficient information from the utility bill. Please ensure the bill is clear and readable.\"\n        }\n        ```\n    *   **500 Internal Server Error:** An unexpected error occurred on the server.\n        ```json\n        {\n          \"status\": \"error\",\n          \"code\": \"INTERNAL_SERVER_ERROR\",\n          \"message\": \"An unexpected error occurred. Please try again later.\"\n        }\n        ```",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "api_docs.md",
+            "section_title": "1. Parse Utility Bill"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_api_docs_data_models",
+        "content": "## Data Models\n\n#",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "api_docs.md",
+            "section_title": "Data Models"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_api_docs_utilitybilldata",
+        "content": "## UtilityBillData\nThe primary output structure for parsed utility bill information.\n\n```json\n{\n  \"customer_info\": {\n    \"name\": \"string\",\n    \"address\": \"string\",\n    \"account_number\": \"string\"\n  },\n  \"utility_provider\": {\n    \"name\": \"string\",\n    \"service_address\": \"string\"\n  },\n  \"billing_period\": {\n    \"start_date\": \"YYYY-MM-DD\",\n    \"end_date\": \"YYYY-MM-DD\",\n    \"days\": \"integer\"\n  },\n  \"consumption_data\": {\n    \"total_kwh\": \"number\",\n    \"peak_demand_kw\": \"number\",\n    \"off_peak_kwh\": \"number\",\n    \"on_peak_kwh\": \"number\"\n  },\n  \"cost_data\": {\n    \"total_bill_amount\": \"number\",\n    \"cost_per_kwh\": \"number\",\n    \"generation_charges\": \"number\",\n    \"delivery_charges\": \"number\",\n    \"taxes_fees\": \"number\"\n  },\n  \"rate_structure\": {\n    \"plan_name\": \"string\",\n    \"details\": \"string\"\n  },\n  \"extracted_text\": \"string\"\n}\n```",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "api_docs.md",
+            "section_title": "UtilityBillData"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_api_docs_error_codes",
+        "content": "## Error Codes\n*   `INVALID_INPUT`: The request body or parameters are malformed or invalid.\n*   `UNAUTHORIZED`: Authentication failed.\n*   `PARSING_FAILED`: The agent was unable to extract the required information from the utility bill.\n*   `INTERNAL_SERVER_ERROR`: A generic server-side error.",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "api_docs.md",
+            "section_title": "Error Codes"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_api_docs_best_practices",
+        "content": "## Best Practices\n*   **Provide Clear Bills:** For optimal results, ensure utility bills are clear, well-lit (for images), and high-resolution.\n*   **Handle Errors Gracefully:** Implement robust error handling in your application to manage different API responses, especially `PARSING_FAILED`.\n*   **Monitor Usage:** Keep track of your API usage to stay within rate limits.",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "api_docs.md",
+            "section_title": "Best Practices"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_api_docs_version_history",
+        "content": "## Version History\n*   **v1.0.0 (YYYY-MM-DD):** Initial release with core utility bill parsing capabilities.\n</content>",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "api_docs.md",
+            "section_title": "Version History"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_overview__utility_parser_agent_overview",
+        "content": "# Utility Parser Agent: Overview",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "overview.md",
+            "section_title": "# Utility Parser Agent: Overview"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_overview_introduction",
+        "content": "## Introduction\nThe Utility Parser Agent is a core component of the Solar AI Chatbot system, designed to automate the extraction of critical information from utility bills and facilitate the rapid generation of preliminary solar installation proposals. This agent acts as an intelligent data interpreter, transforming complex and varied utility bill formats into structured, actionable data.",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "overview.md",
+            "section_title": "Introduction"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_overview_purpose",
+        "content": "## Purpose\nThe primary purpose of the Utility Parser Agent is to streamline the initial phase of solar proposal generation. By accurately parsing utility bills, it eliminates the need for manual data entry, reduces human error, and significantly accelerates the process of providing site owners with a quick, data-driven assessment of their solar potential.",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "overview.md",
+            "section_title": "Purpose"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_overview_key_capabilities",
+        "content": "## Key Capabilities\n*   **Automated Data Extraction:** Identifies and extracts key data points from uploaded utility bills, including but not limited to:\n    *   Customer Name and Address\n    *   Account Number\n    *   Utility Provider\n    *   Billing Period\n    *   Total Energy Consumption (kWh)\n    *   Peak Demand (kW)\n    *   Cost per kWh\n    *   Total Bill Amount\n    *   Rate Structure Details\n*   **Multi-Format Support:** Designed to handle various utility bill formats (e.g., PDF, image files) through advanced OCR and natural language processing (NLP) techniques.\n*   **Structured Data Output:** Converts extracted information into a standardized, machine-readable format (e.g., JSON) for seamless integration with other agents and proposal generation modules.\n*   **Error Handling & Validation:** Incorporates mechanisms to identify potential parsing errors and flag inconsistencies, ensuring data accuracy.",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "overview.md",
+            "section_title": "Key Capabilities"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_overview_how_it_works",
+        "content": "## How it Works\n1.  **Input:** A utility bill (e.g., PDF, image) is provided to the Utility Parser Agent.\n2.  **Preprocessing:** The agent preprocesses the input, which may include OCR for image-based bills or text extraction for PDFs.\n3.  **Information Extraction:** Using a combination of rule-based parsing, machine learning models, and NLP, the agent identifies and extracts relevant data fields.\n4.  **Data Structuring:** The extracted data is then organized into a predefined schema.\n5.  **Output:** The structured data is made available for subsequent agents, such as the proposal generator, to create a tailored solar installation proposal.",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "overview.md",
+            "section_title": "How it Works"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_overview_technical_architecture",
+        "content": "## Technical Architecture\nThe Utility Parser Agent leverages a multi-layered architecture to achieve its robust parsing capabilities:\n*   **OCR Engine:** For image-based and scanned PDF bills, an Optical Character Recognition (OCR) engine is used to convert visual text into machine-readable text.\n*   **Document Layout Analysis:** Advanced algorithms analyze the layout of the utility bill to identify sections, tables, and key-value pairs, which helps in localizing relevant information.\n*   **Natural Language Processing (NLP) Models:** Specialized NLP models are employed to understand the context of the extracted text, identify entities (e.g., customer names, addresses, consumption figures), and extract specific data points even from varied phrasing.\n*   **Rule-Based Parsers:** A set of configurable rules are applied to validate and further extract data based on known patterns and structures of common utility bills. These rules provide a baseline for accuracy and can be updated as new bill formats emerge.\n*   **Machine Learning Models:** Supervised machine learning models, trained on a diverse dataset of utility bills, enhance the agent's ability to adapt to new formats and improve extraction accuracy over time.\n*   **Data Validation Module:** Post-extraction, a validation module checks for data integrity, consistency, and adherence to expected formats (e.g., ensuring kWh values are numeric).",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "overview.md",
+            "section_title": "Technical Architecture"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_overview_integration",
+        "content": "## Integration\nThe Utility Parser Agent is designed to integrate seamlessly within the Solar AI Chatbot ecosystem. It serves as a foundational data provider for agents responsible for:\n*   **Proposal Generation:** Uses extracted consumption data to calculate potential solar savings and system size.\n*   **Financial Analysis:** Feeds cost and consumption data for detailed financial modeling.\n*   **Customer Relationship Management:** Populates customer profiles with utility information.",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "overview.md",
+            "section_title": "Integration"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_overview_benefits",
+        "content": "## Benefits\n*   **Speed:** Significantly reduces the time required to gather essential utility data.\n*   **Accuracy:** Minimizes manual data entry errors through automated and validated extraction.\n*   **Efficiency:** Automates a labor-intensive process, freeing up human resources for more complex tasks.\n*   **Scalability:** Can process a high volume of utility bills efficiently, supporting rapid growth.\n*   **Enhanced Customer Experience:** Enables quick, data-driven responses to customer inquiries about solar potential, improving engagement and satisfaction.\n*   **Adaptability:** Designed to be adaptable to new utility bill formats through continuous model training and rule updates.\n</content>",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "overview.md",
+            "section_title": "Benefits"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_troubleshooting__utility_parser_agent_troubleshooting",
+        "content": "# Utility Parser Agent: Troubleshooting",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "troubleshooting.md",
+            "section_title": "# Utility Parser Agent: Troubleshooting"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_troubleshooting_introduction",
+        "content": "## Introduction\nThis document provides guidance on common issues and troubleshooting steps for the Utility Parser Agent. If you encounter problems while using the agent, refer to this guide for potential solutions.",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "troubleshooting.md",
+            "section_title": "Introduction"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_troubleshooting_common_issues_and_solutions",
+        "content": "## Common Issues and Solutions\n\n#",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "troubleshooting.md",
+            "section_title": "Common Issues and Solutions"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_troubleshooting_1_parsing_fails_or_returns_incomplete_data",
+        "content": "## 1. Parsing Fails or Returns Incomplete Data\n*   **Problem:** The agent returns a `PARSING_FAILED` error or the extracted data is missing key information.\n*   **Possible Causes:**\n    *   **Poor Quality Bill:** The uploaded utility bill is blurry, low-resolution, heavily creased, or has complex, non-standard formatting.\n    *   **Unsupported Format:** The file format is not adequately supported (e.g., a highly stylized image that OCR struggles with).\n    *   **Language Barrier:** The bill is in a language not supported by the underlying OCR/NLP models.\n    *   **New Bill Layout:** The utility provider has recently changed their bill layout, and the agent's models have not yet been updated to recognize the new structure.\n*   **Solutions:**\n    *   **Improve Bill Quality:**\n        *   Request a clearer, higher-resolution scan or photograph of the bill.\n        *   If possible, obtain a digital PDF version directly from the utility provider.\n        *   Ensure the bill is well-lit and flat if taking a photo.\n    *   **Verify Supported Formats:** Confirm that the file type (PDF, common image formats like JPG/PNG) is officially supported.\n    *   **Manual Review:** If critical data is consistently missed, a manual review of the bill may be necessary to identify patterns or unique elements that the agent is not yet trained to recognize.\n    *   **Report New Layouts:** If a new bill layout is suspected, report it to the development team with a sample bill for model retraining.\n\n#",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "troubleshooting.md",
+            "section_title": "1. Parsing Fails or Returns Incomplete Data"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_troubleshooting_2_incorrect_data_extraction",
+        "content": "## 2. Incorrect Data Extraction\n*   **Problem:** The agent extracts data, but some fields are incorrect (e.g., wrong kWh value, incorrect address).\n*   **Possible Causes:**\n    *   **Ambiguous Text:** The bill contains text that can be misinterpreted by the OCR or NLP models (e.g., similar-looking numbers, text near the actual data point).\n    *   **Regional Variations:** Different utility providers use similar terms for different data points, leading to confusion.\n    *   **Model Drift:** Over time, the agent's models may experience drift, leading to decreased accuracy on certain types of bills.\n*   **Solutions:**\n    *   **Cross-Verification:** Implement a mechanism to cross-verify extracted data with other sources or user input where possible.\n    *   **Feedback Loop:** Provide a feedback mechanism for users to flag incorrect extractions. This data is invaluable for retraining and improving the agent's accuracy.\n    *   **Review Confidence Scores:** If the agent provides confidence scores for extracted fields, investigate fields with low confidence.\n    *   **Specific Examples for Retraining:** Collect examples of incorrectly parsed bills and provide them to the development team for targeted model improvements.\n\n#",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "troubleshooting.md",
+            "section_title": "2. Incorrect Data Extraction"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_troubleshooting_3_slow_processing_times",
+        "content": "## 3. Slow Processing Times\n*   **Problem:** The agent takes an unusually long time to process a utility bill.\n*   **Possible Causes:**\n    *   **Large File Size:** Very large PDF or high-resolution image files require more processing power and time.\n    *   **Complex Bill Structure:** Bills with many pages, intricate tables, or dense text can increase processing time.\n    *   **System Load:** High concurrent usage of the agent or underlying infrastructure can lead to slower performance.\n    *   **Resource Constraints:** The server running the agent may be experiencing CPU, memory, or I/O bottlenecks.\n*   **Solutions:**\n    *   **Optimize File Size:** Advise users to compress large files before uploading, if feasible without losing readability.\n    *   **Monitor System Resources:** Check the agent's host system for resource utilization (CPU, RAM, disk I/O). Scale up resources if necessary.\n    *   **Load Balancing:** If running multiple instances, ensure load balancing is effectively distributing requests.\n    *   **Asynchronous Processing:** For very large or complex bills, consider implementing asynchronous processing with status updates to the user.\n\n#",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "troubleshooting.md",
+            "section_title": "3. Slow Processing Times"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_troubleshooting_4_authentication_errors",
+        "content": "## 4. Authentication Errors\n*   **Problem:** API requests return a `401 Unauthorized` error.\n*   **Possible Causes:**\n    *   **Missing/Invalid API Key:** The `Authorization` header is missing, malformed, or contains an incorrect API key/token.\n    *   **Expired Token:** The OAuth token has expired.\n*   **Solutions:**\n    *   **Verify Credentials:** Double-check that the API key or token is correct and properly included in the `Authorization` header.\n    *   **Refresh Token:** If using OAuth, ensure the token is refreshed before it expires.\n    *   **Contact Support:** If credentials are confirmed correct and the issue persists, contact API support.",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "troubleshooting.md",
+            "section_title": "4. Authentication Errors"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_troubleshooting_reporting_issues",
+        "content": "## Reporting Issues\nWhen reporting an issue, please provide the following information:\n*   **Description of the problem:** What happened, and what did you expect to happen?\n*   **Steps to reproduce:** How can the issue be consistently replicated?\n*   **Error messages/codes:** Any specific error messages or HTTP status codes received.\n*   **Input data:** (If sensitive, describe generally) The type and characteristics of the utility bill that caused the issue.\n*   **Timestamp:** When did the issue occur?\n*   **Any relevant logs:** (If accessible) Log entries from the agent or your application.",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "troubleshooting.md",
+            "section_title": "Reporting Issues"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_troubleshooting_technical_considerations_for_troubleshooting",
+        "content": "## Technical Considerations for Troubleshooting\n*   **Logging and Monitoring:** Ensure comprehensive logging is enabled for the Utility Parser Agent, capturing input, output, intermediate processing steps, and any errors. Integrate with monitoring tools to track performance metrics (e.g., processing time, error rates, accuracy).\n*   **Version Control:** Keep track of the versions of OCR engines, NLP models, and rule sets used by the agent. This helps in identifying if a recent update introduced a regression.\n*   **Data Anonymization:** When collecting sample bills for retraining or debugging, ensure all sensitive customer information is properly anonymized or redacted to comply with privacy regulations.\n*   **Environment Consistency:** Verify that the development, staging, and production environments for the agent are consistent in terms of dependencies, configurations, and resource allocations.\n*   **External Dependencies:** Be aware of the status and performance of external services the agent relies on (e.g., cloud OCR APIs, external NLP libraries).\n</content>",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "troubleshooting.md",
+            "section_title": "Technical Considerations for Troubleshooting"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_use_cases__utility_parser_agent_use_cases",
+        "content": "# Utility Parser Agent: Use Cases",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "use_cases.md",
+            "section_title": "# Utility Parser Agent: Use Cases"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_use_cases_introduction",
+        "content": "## Introduction\nThe Utility Parser Agent is a versatile component designed to extract and structure data from utility bills, enabling a wide range of applications within the solar energy proposal workflow. This document outlines the primary use cases where the Utility Parser Agent provides significant value.",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "use_cases.md",
+            "section_title": "Introduction"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_use_cases_core_use_cases",
+        "content": "## Core Use Cases\n\n#",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "use_cases.md",
+            "section_title": "Core Use Cases"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_use_cases_1_automated_solar_proposal_generation",
+        "content": "## 1. Automated Solar Proposal Generation\n*   **Scenario:** A potential customer uploads their utility bill to the Solar AI Chatbot.\n*   **Agent's Role:** The Utility Parser Agent processes the bill, extracting key consumption data (e.g., kWh usage, peak demand) and cost information. This structured data is then fed to a proposal generation agent.\n*   **Benefit:** Enables the rapid creation of preliminary solar proposals, including estimated system size, potential savings, and environmental impact, without manual data entry. This significantly speeds up the sales cycle and improves customer engagement.\n\n#",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "use_cases.md",
+            "section_title": "1. Automated Solar Proposal Generation"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_use_cases_2_customer_onboarding_and_data_collection",
+        "content": "## 2. Customer Onboarding and Data Collection\n*   **Scenario:** During the initial customer onboarding process, utility bill data is required for accurate system design and financial modeling.\n*   **Agent's Role:** The agent automates the collection of essential utility information, populating customer profiles and project databases with accurate consumption history, rate structures, and utility provider details.\n*   **Benefit:** Reduces the administrative burden on sales and design teams, ensures data consistency, and accelerates the overall onboarding process.\n\n#",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "use_cases.md",
+            "section_title": "2. Customer Onboarding and Data Collection"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_use_cases_3_energy_consumption_analysis_and_optimization",
+        "content": "## 3. Energy Consumption Analysis and Optimization\n*   **Scenario:** A site owner wants to understand their energy consumption patterns and identify opportunities for optimization before installing solar.\n*   **Agent's Role:** The Utility Parser Agent extracts historical consumption data from multiple utility bills over time. This data can then be analyzed by other modules to identify trends, peak usage times, and potential areas for energy efficiency improvements.\n*   **Benefit:** Provides valuable insights to both the customer and the solar provider, leading to more informed decisions about system sizing and energy management strategies.\n\n#",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "use_cases.md",
+            "section_title": "3. Energy Consumption Analysis and Optimization"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_use_cases_4_competitive_analysis_and_rate_structure_comparison",
+        "content": "## 4. Competitive Analysis and Rate Structure Comparison\n*   **Scenario:** A solar company needs to compare different utility rate structures across various regions or identify the most cost-effective solar solutions for customers under specific utility tariffs.\n*   **Agent's Role:** The agent extracts detailed rate structure information from utility bills, including time-of-use charges, demand charges, and other tariff components. This data can be aggregated and analyzed.\n*   **Benefit:** Facilitates strategic decision-making, allowing the solar company to tailor proposals to specific utility environments and highlight the financial advantages of solar.\n\n#",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "use_cases.md",
+            "section_title": "4. Competitive Analysis and Rate Structure Comparison"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_use_cases_5_auditing_and_verification_of_utility_data",
+        "content": "## 5. Auditing and Verification of Utility Data\n*   **Scenario:** Ensuring the accuracy of utility data is crucial for financial projections and system performance guarantees.\n*   **Agent's Role:** The Utility Parser Agent can be used to re-process utility bills and cross-reference extracted data against existing records or manual entries, identifying discrepancies.\n*   **Benefit:** Enhances data integrity, reduces financial risks associated with inaccurate projections, and supports compliance requirements.",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "use_cases.md",
+            "section_title": "5. Auditing and Verification of Utility Data"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_use_cases_future_and_advanced_use_cases",
+        "content": "## Future and Advanced Use Cases\n\n#",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "use_cases.md",
+            "section_title": "Future and Advanced Use Cases"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_use_cases_1_proactive_customer_engagement",
+        "content": "## 1. Proactive Customer Engagement\n*   **Scenario:** Automatically notify customers of changes in their utility rates or consumption patterns that could impact their solar savings.\n*   **Agent's Role:** Continuously monitor newly uploaded or recurring utility bills for significant changes in rates or usage.\n*   **Benefit:** Improves customer retention and satisfaction by providing timely, relevant information and demonstrating ongoing value.\n\n#",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "use_cases.md",
+            "section_title": "1. Proactive Customer Engagement"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_use_cases_2_integration_with_smart_homebuilding_systems",
+        "content": "## 2. Integration with Smart Home/Building Systems\n*   **Scenario:** Combine utility bill data with real-time energy monitoring from smart home devices.\n*   **Agent's Role:** Provide historical consumption context to real-time data, enabling more sophisticated energy management and predictive analytics.\n*   **Benefit:** Offers a holistic view of energy usage, leading to more precise recommendations for solar integration and energy efficiency.",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "use_cases.md",
+            "section_title": "2. Integration with Smart Home/Building Systems"
+        }
+    },
+    {
+        "chunk_id": "utility_parser_use_cases_technical_considerations_for_use_cases",
+        "content": "## Technical Considerations for Use Cases\n*   **Data Privacy and Security:** All use cases involving utility bill data must adhere to strict data privacy regulations (e.g., GDPR, CCPA) and employ robust security measures for data at rest and in transit.\n*   **Scalability of OCR/NLP:** For high-volume processing, the underlying OCR and NLP infrastructure must be scalable to handle concurrent requests efficiently.\n*   **Adaptability to New Bill Formats:** The agent's ability to adapt to new utility bill layouts is crucial for long-term viability across all use cases. This requires continuous monitoring and potential retraining of models.\n*   **Integration with External Systems:** Seamless integration with CRM, proposal generation, and financial modeling tools is essential for maximizing the value of the extracted data.\n*   **Performance Monitoring:** Continuous monitoring of parsing accuracy, latency, and error rates is necessary to ensure the agent consistently delivers reliable results for all use cases.\n</content>",
+        "metadata": {
+            "agent_name": "utility_parser",
+            "source_document": "use_cases.md",
+            "section_title": "Technical Considerations for Use Cases"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_api_docs__utility_rule_checker_agent_api_documentation",
+        "content": "# Utility Rule Checker Agent: API Documentation",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "api_docs.md",
+            "section_title": "# Utility Rule Checker Agent: API Documentation"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_api_docs_introduction",
+        "content": "## Introduction\nThis document provides a comprehensive overview of the API endpoints and data structures used to interact with the Utility Rule Checker Agent. This agent is designed to automate the process of verifying solar installation plans (plansets) against the specific rules and regulations of local utility providers.",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "api_docs.md",
+            "section_title": "Introduction"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_api_docs_base_url",
+        "content": "## Base URL\n`[Your API Base URL]/utility-rule-checker/v1`",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "api_docs.md",
+            "section_title": "Base URL"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_api_docs_authentication",
+        "content": "## Authentication\nAll API requests must be authenticated using an API key or OAuth token, passed in the `Authorization` header.\n`Authorization: Bearer YOUR_API_KEY_OR_TOKEN`",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "api_docs.md",
+            "section_title": "Authentication"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_api_docs_endpoints",
+        "content": "## Endpoints\n\n#",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "api_docs.md",
+            "section_title": "Endpoints"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_api_docs_1_check_planset_compliance",
+        "content": "## 1. Check Planset Compliance\n*   **Description:** Submits a solar planset document for compliance verification against local utility rules.\n*   **Endpoint:** `/check-compliance`\n*   **Method:** `POST`\n*   **Request Body:**\n    *   `Content-Type: multipart/form-data` for file uploads.\n    *   `Content-Type: application/json` for base64 encoded files.\n\n    ```json\n    {\n      \"planset_file_type\": \"pdf\" | \"image\" | \"cad\",\n      \"planset_file_content\": \"base64_encoded_planset_file\",\n      \"site_location\": {\n        \"address\": \"string\",\n        \"city\": \"string\",\n        \"state\": \"string\",\n        \"zip_code\": \"string\"\n      },\n      \"metadata\": {\n        \"project_id\": \"uuid\",\n        \"designer_id\": \"uuid\",\n        \"source\": \"design_tool\"\n      }\n    }\n    ```\n    *   `planset_file_type` (string, required): The type of the planset file.\n    *   `planset_file_content` (string, required): The base64 encoded content of the planset file.\n    *   `site_location` (object, optional): Detailed site location information. If not provided, the agent will attempt to extract it from the planset.\n    *   `metadata` (object, optional): Additional contextual information.\n\n*   **Response (200 OK):**\n    ```json\n    {\n      \"status\": \"success\",\n      \"message\": \"Planset compliance check completed.\",\n      \"data\": {\n        \"compliance_status\": \"compliant\" | \"non_compliant\" | \"review_required\",\n        \"utility_provider\": {\n          \"name\": \"Local Electric Co.\",\n          \"service_area\": \"City, State\"\n        },\n        \"issues\": [\n          {\n            \"rule_category\": \"Interconnection Requirements\",\n            \"rule_id\": \"IEC-2.1.4\",\n            \"description\": \"System size exceeds maximum allowed for residential interconnection (10 kW limit, proposed 12 kW).\",\n            \"severity\": \"critical\",\n            \"planset_reference\": \"Page 5, System Design Section\",\n            \"utility_rule_reference\": \"https://www.localelectric.com/interconnection-rules#IEC-2.1.4\"\n          },\n          {\n            \"rule_category\": \"Metering Specifications\",\n            \"rule_id\": \"MET-3.2\",\n            \"description\": \"Proposed meter type 'SmartMeter-X' is not approved for net metering in this service area.\",\n            \"severity\": \"high\",\n            \"planset_reference\": \"Page 7, Equipment List\",\n            \"utility_rule_reference\": \"https://www.localelectric.com/metering-standards#MET-3.2\"\n          }\n        ],\n        \"summary\": \"2 critical issues found. System size and meter type are non-compliant.\",\n        \"extracted_planset_data\": {\n          \"system_capacity_kw\": 12,\n          \"inverter_model\": \"SolarMax 10000\",\n          \"meter_type\": \"SmartMeter-X\",\n          \"site_address\": \"123 Solar Ave, Sun City, CA 90210\"\n        }\n      }\n    }\n    ```\n    *   `status` (string): \"success\" or \"error\".\n    *   `message` (string): A descriptive message.\n    *   `data` (object): The compliance check results.\n\n*   **Error Responses:**\n    *   **400 Bad Request:** Invalid input or missing required fields.\n        ```json\n        {\n          \"status\": \"error\",\n          \"code\": \"INVALID_INPUT\",\n          \"message\": \"Invalid planset file or missing site location.\"\n        }\n        ```\n    *   **401 Unauthorized:** Missing or invalid authentication credentials.\n        ```json\n        {\n          \"status\": \"error\",\n          \"code\": \"UNAUTHORIZED\",\n          \"message\": \"Authentication required or invalid credentials.\"\n        }\n        ```\n    *   **422 Unprocessable Entity:** The agent failed to extract meaningful data from the planset or retrieve utility rules.\n        ```json\n        {\n          \"status\": \"error\",\n          \"code\": \"PROCESSING_FAILED\",\n          \"message\": \"Could not process the planset or retrieve utility rules. Ensure the document is clear and the site location is valid.\"\n        }\n        ```\n    *   **500 Internal Server Error:** An unexpected error occurred on the server.\n        ```json\n        {\n          \"status\": \"error\",\n          \"code\": \"INTERNAL_SERVER_ERROR\",\n          \"message\": \"An unexpected error occurred. Please try again later.\"\n        }\n        ```",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "api_docs.md",
+            "section_title": "1. Check Planset Compliance"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_api_docs_data_models",
+        "content": "## Data Models\n\n#",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "api_docs.md",
+            "section_title": "Data Models"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_api_docs_sitelocation",
+        "content": "## SiteLocation\nDetails about the installation site.\n```json\n{\n  \"address\": \"string\",\n  \"city\": \"string\",\n  \"state\": \"string\",\n  \"zip_code\": \"string\"\n}\n```\n\n#",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "api_docs.md",
+            "section_title": "SiteLocation"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_api_docs_complianceissue",
+        "content": "## ComplianceIssue\nDetails of a detected compliance issue.\n```json\n{\n  \"rule_category\": \"string\",\n  \"rule_id\": \"string\",\n  \"description\": \"string\",\n  \"severity\": \"critical\" | \"high\" | \"medium\" | \"low\",\n  \"planset_reference\": \"string\",\n  \"utility_rule_reference\": \"string\"\n}\n```\n\n#",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "api_docs.md",
+            "section_title": "ComplianceIssue"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_api_docs_extractedplansetdata",
+        "content": "## ExtractedPlansetData\nKey data points extracted from the planset.\n```json\n{\n  \"system_capacity_kw\": \"number\",\n  \"inverter_model\": \"string\",\n  \"meter_type\": \"string\",\n  \"site_address\": \"string\"\n  // ... other relevant extracted data\n}\n```",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "api_docs.md",
+            "section_title": "ExtractedPlansetData"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_api_docs_error_codes",
+        "content": "## Error Codes\n*   `INVALID_INPUT`: The request body or parameters are malformed or invalid.\n*   `UNAUTHORIZED`: Authentication failed.\n*   `PROCESSING_FAILED`: The agent was unable to extract information from the planset or retrieve utility rules.\n*   `INTERNAL_SERVER_ERROR`: A generic server-side error.",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "api_docs.md",
+            "section_title": "Error Codes"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_api_docs_best_practices",
+        "content": "## Best Practices\n*   **Provide Clear Plansets:** For optimal results, ensure planset documents are clear, high-resolution, and in a standard format (e.g., searchable PDF).\n*   **Include Site Location:** While the agent attempts to extract site location, providing it explicitly in the request body can improve accuracy and speed.\n*   **Handle Issues Gracefully:** Implement robust error handling and a workflow to address `non_compliant` or `review_required` statuses.\n*   **Monitor Utility Rule Changes:** Be aware that utility rules can change, and the agent relies on up-to-date information.",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "api_docs.md",
+            "section_title": "Best Practices"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_overview__utility_rule_checker_agent_overview",
+        "content": "# Utility Rule Checker Agent: Overview",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "overview.md",
+            "section_title": "# Utility Rule Checker Agent: Overview"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_overview_introduction",
+        "content": "## Introduction\nThe Utility Rule Checker Agent is a critical component of the Solar AI Chatbot system, designed to ensure that solar installation plans comply with the specific rules and regulations of local utility providers. This agent automates the process of extracting relevant site information from design documents (plansets), retrieving up-to-date utility regulations, and cross-referencing them to identify any discrepancies or non-compliance issues.",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "overview.md",
+            "section_title": "Introduction"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_overview_purpose",
+        "content": "## Purpose\nThe primary purpose of the Utility Rule Checker Agent is to mitigate risks associated with non-compliant solar installations, prevent costly delays, and ensure that all proposed designs adhere to the local utility's requirements. By automating this verification process, it significantly reduces manual effort, enhances accuracy, and accelerates the project approval timeline.",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "overview.md",
+            "section_title": "Purpose"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_overview_key_capabilities",
+        "content": "## Key Capabilities\n*   **Planset Data Extraction:** Extracts critical site-specific information (e.g., address, utility service area, proposed system details) from comprehensive solar planset documents.\n*   **Local Utility Identification:** Determines the specific utility provider based on the extracted site location.\n*   **Automated Rule Retrieval:** Scrapes and gathers the latest rules, regulations, interconnection requirements, and tariff structures directly from the identified local utility's official website or databases.\n*   **Compliance Verification:** Compares the details within the planset against the retrieved utility rules to identify potential violations, errors, or areas of non-compliance. This includes checking for:\n    *   System size limitations\n    *   Interconnection requirements\n    *   Metering specifications\n    *   Permitting prerequisites\n    *   Specific equipment certifications\n    *   Tariff eligibility\n*   **Discrepancy Reporting:** Generates detailed reports highlighting any identified issues, providing clear explanations and references to the specific utility rules that are not being met.\n*   **Integration with Design Workflow:** Provides actionable feedback to designers and installers, enabling them to make necessary adjustments before submission.",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "overview.md",
+            "section_title": "Key Capabilities"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_overview_how_it_works",
+        "content": "## How it Works\n1.  **Input:** A comprehensive planset document (e.g., PDF, CAD file) containing solar design, proposals, and installation information is provided to the agent.\n2.  **Information Extraction:** The agent uses advanced document parsing (OCR, NLP) to extract key data points such as site address, proposed system capacity, inverter types, and other relevant design parameters.\n3.  **Utility Identification:** Based on the site address, the agent identifies the specific local utility provider responsible for that service area.\n4.  **Rule Scraping/Retrieval:** The agent accesses the identified utility's online resources (website, public databases) to scrape or retrieve the most current rules, regulations, and interconnection guidelines.\n5.  **Verification Logic:** The extracted planset data is then systematically compared against the retrieved utility rules using a set of predefined compliance checks and logical rules.\n6.  **Report Generation:** A detailed compliance report is generated, outlining any detected issues, their severity, and references to the specific rules violated.\n7.  **Output:** The compliance report is made available to the relevant stakeholders (designers, installers) for review and action.",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "overview.md",
+            "section_title": "How it Works"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_overview_integration",
+        "content": "## Integration\nThe Utility Rule Checker Agent integrates seamlessly into the solar project lifecycle, particularly with:\n*   **Design & Engineering Tools:** Provides early feedback to design teams to ensure compliance from the outset.\n*   **Permitting & Interconnection Agents:** Feeds verified compliance data to agents responsible for submitting permit applications and interconnection requests.\n*   **Project Management Systems:** Updates project status with compliance checks and identified issues.",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "overview.md",
+            "section_title": "Integration"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_overview_benefits",
+        "content": "## Benefits\n*   **Risk Reduction:** Minimizes the risk of project rejections and delays due to non-compliance.\n*   **Cost Savings:** Avoids costly rework, resubmission fees, and potential fines.\n*   **Accelerated Approvals:** Streamlines the approval process by ensuring designs meet utility requirements upfront.\n*   **Enhanced Accuracy:** Automates a complex, detail-oriented task, reducing human error.\n*   **Scalability:** Efficiently handles compliance checks for a large volume of projects across diverse utility jurisdictions.\n*   **Improved Installer Confidence:** Provides assurance that installations adhere to all necessary regulations.",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "overview.md",
+            "section_title": "Benefits"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_troubleshooting__utility_rule_checker_agent_troubleshooting",
+        "content": "# Utility Rule Checker Agent: Troubleshooting",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "troubleshooting.md",
+            "section_title": "# Utility Rule Checker Agent: Troubleshooting"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_troubleshooting_introduction",
+        "content": "## Introduction\nThis document provides guidance on common issues and troubleshooting steps for the Utility Rule Checker Agent. Understanding how to diagnose and resolve problems is essential for ensuring accurate compliance checks and smooth solar project workflows.",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "troubleshooting.md",
+            "section_title": "Introduction"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_troubleshooting_common_issues_and_solutions",
+        "content": "## Common Issues and Solutions\n\n#",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "troubleshooting.md",
+            "section_title": "Common Issues and Solutions"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_troubleshooting_1_planset_data_extraction_fails_or_is_incomplete",
+        "content": "## 1. Planset Data Extraction Fails or is Incomplete\n*   **Problem:** The agent returns an error indicating it could not process the planset, or key information (e.g., site address, system capacity) is missing from the extracted data.\n*   **Possible Causes:**\n    *   **Poor Quality Planset:** The uploaded planset document is blurry, low-resolution, heavily scanned, or in a non-standard, image-only format that OCR struggles with.\n    *   **Unsupported File Format:** The planset is in a format not supported by the agent's document parsing capabilities (e.g., a proprietary CAD format without proper conversion).\n    *   **Complex Document Layout:** The planset has an unusually complex layout, non-standard tables, or highly graphical content that hinders automated data extraction.\n*   **Solutions:**\n    *   **Improve Planset Quality:**\n        *   Request a clearer, higher-resolution digital PDF version of the planset.\n        *   Ensure text is searchable within the PDF, not just images of text.\n        *   If providing an image, ensure it's well-lit, flat, and high-resolution.\n    *   **Verify Supported Formats:** Confirm that the file type (PDF, common image formats) is officially supported. If it's a CAD file, ensure it's converted to a readable format like PDF before submission.\n    *   **Manual Data Input:** If site location or other critical data cannot be extracted, provide it explicitly in the API request's `site_location` parameter.\n    *   **Report Layout Issues:** If a specific planset layout consistently causes issues, report it to the development team with a sample document for model improvement.\n\n#",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "troubleshooting.md",
+            "section_title": "1. Planset Data Extraction Fails or is Incomplete"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_troubleshooting_2_incorrect_utility_identification",
+        "content": "## 2. Incorrect Utility Identification\n*   **Problem:** The agent identifies the wrong utility provider for a given site location.\n*   **Possible Causes:**\n    *   **Ambiguous Address:** The provided or extracted site address is incomplete, misspelled, or ambiguous, leading to incorrect geocoding or service area mapping.\n    *   **Overlapping Service Areas:** The site is located in an area where multiple utility providers have overlapping or adjacent service territories.\n    *   **Outdated Service Area Data:** The agent's internal mapping of utility service areas is outdated.\n*   **Solutions:**\n    *   **Provide Precise Address:** Ensure the `site_location` in the API request is as complete and accurate as possible (full address, city, state, zip code).\n    *   **Manual Override:** If the utility is known, consider an API extension to allow explicit utility provider specification.\n    *   **Update Service Area Data:** Report any identified inaccuracies in utility service area mapping to the development team for updates.\n\n#",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "troubleshooting.md",
+            "section_title": "2. Incorrect Utility Identification"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_troubleshooting_3_failure_to_retrieve_utility_rules",
+        "content": "## 3. Failure to Retrieve Utility Rules\n*   **Problem:** The agent cannot find or scrape the rules and regulations for the identified utility, resulting in an incomplete compliance check.\n*   **Possible Causes:**\n    *   **Utility Website Changes:** The utility's website structure or URL for regulations has changed, breaking the scraping logic.\n    *   **Website Blocking:** The utility's website has implemented measures to block automated scraping.\n    *   **No Online Rules:** Some smaller utilities may not have comprehensive rules published online in an easily accessible format.\n    *   **Network Issues:** The agent's server has network connectivity issues preventing access to external websites.\n*   **Solutions:**\n    *   **Manual Rule Provision:** In cases where scraping fails, consider a mechanism to manually upload or provide utility rule documents.\n    *   **Update Scraping Logic:** Report broken scraping logic to the development team for updates to the web scraping modules.\n    *   **Alternative Data Sources:** Explore official utility databases or industry resources for rule retrieval if direct scraping is problematic.\n    *   **Network Diagnostics:** Check network connectivity from the agent's host to the utility websites.\n\n#",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "troubleshooting.md",
+            "section_title": "3. Failure to Retrieve Utility Rules"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_troubleshooting_4_incorrect_compliance_verification_results",
+        "content": "## 4. Incorrect Compliance Verification Results\n*   **Problem:** The agent incorrectly flags a compliant design as non-compliant, or misses a non-compliant aspect.\n*   **Possible Causes:**\n    *   **Misinterpretation of Rules:** The agent's rule interpretation logic has a flaw or misunderstands a nuance in the utility's regulations.\n    *   **Outdated Rules:** The rules retrieved by the agent are not the most current version.\n    *   **Planset Data Misinterpretation:** The agent incorrectly extracted a value from the planset, leading to a false positive/negative.\n    *   **Complex Rule Interactions:** Some rules have complex dependencies or exceptions that the agent's logic doesn't fully capture.\n*   **Solutions:**\n    *   **Detailed Rule Review:** For flagged issues, manually review the planset and the referenced utility rule to understand the discrepancy.\n    *   **Feedback Loop:** Provide a feedback mechanism for users to flag incorrect compliance results. This data is crucial for refining the agent's verification logic.\n    *   **Regular Rule Updates:** Ensure the agent's rule retrieval mechanism is frequently updated to fetch the latest regulations.\n    *   **Refine Verification Logic:** Work with the development team to refine the agent's compliance logic, especially for complex or frequently missed rules.",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "troubleshooting.md",
+            "section_title": "4. Incorrect Compliance Verification Results"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_troubleshooting_reporting_issues",
+        "content": "## Reporting Issues\nWhen reporting an issue with the Utility Rule Checker Agent, please provide the following information:\n*   **Description of the problem:** What happened, and what did you expect to happen?\n*   **Steps to reproduce:** How can the issue be consistently replicated?\n*   **Error messages/codes:** Any specific error messages or HTTP status codes received.\n*   **Input Data:** (If sensitive, describe generally) The planset file type, content characteristics, and `site_location` provided.\n*   **Identified Utility:** The utility provider the agent attempted to check rules for.\n*   **Timestamp:** When did the issue occur?\n*   **Any relevant logs:** (If accessible) Log entries from the agent or your application.",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "troubleshooting.md",
+            "section_title": "Reporting Issues"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_use_cases__utility_rule_checker_agent_use_cases",
+        "content": "# Utility Rule Checker Agent: Use Cases",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "# Utility Rule Checker Agent: Use Cases"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_use_cases_introduction",
+        "content": "## Introduction\nThe Utility Rule Checker Agent plays a vital role in the solar installation workflow by ensuring designs and proposals adhere to the specific regulations of local utility providers. This document outlines the primary use cases where this agent provides critical value, streamlining compliance and preventing project delays.",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "Introduction"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_use_cases_core_use_cases",
+        "content": "## Core Use Cases\n\n#",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "Core Use Cases"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_use_cases_1_pre-construction_compliance_verification",
+        "content": "## 1. Pre-Construction Compliance Verification\n*   **Scenario:** Before submitting a solar project design (planset) for utility interconnection approval, an installer needs to ensure it meets all local utility requirements.\n*   **Agent's Role:** The Utility Rule Checker Agent ingests the planset, extracts key design parameters (e.g., system size, inverter specifications, metering details), identifies the relevant utility based on site location, and then automatically retrieves and cross-references the utility's rules and regulations. It flags any non-compliant aspects.\n*   **Benefit:** Significantly reduces the risk of rejection during the utility review process, saving time and money associated with resubmissions and design modifications. It provides an early warning system for potential compliance issues.\n\n#",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "1. Pre-Construction Compliance Verification"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_use_cases_2_automated_interconnection_application_preparation",
+        "content": "## 2. Automated Interconnection Application Preparation\n*   **Scenario:** Preparing an interconnection application requires precise adherence to utility-specific forms and data requirements.\n*   **Agent's Role:** By verifying the planset against utility rules, the agent ensures that all necessary information is present and correctly formatted according to the utility's standards. It can also highlight specific data points that need to be included in the application based on the rules.\n*   **Benefit:** Accelerates the preparation of accurate interconnection applications, minimizing errors and speeding up the approval timeline.\n\n#",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "2. Automated Interconnection Application Preparation"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_use_cases_3_design_optimization_for_compliance",
+        "content": "## 3. Design Optimization for Compliance\n*   **Scenario:** A solar designer wants to optimize a system's design while ensuring it remains compliant with utility regulations, especially regarding system size limits or specific equipment requirements.\n*   **Agent's Role:** The agent can be used iteratively during the design phase. Designers can submit preliminary designs, receive compliance feedback, and then adjust their designs to meet regulations without extensive manual research.\n*   **Benefit:** Empowers designers to create compliant and optimized systems more efficiently, avoiding late-stage design changes.\n\n#",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "3. Design Optimization for Compliance"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_use_cases_4_training_and_knowledge_base_enhancement",
+        "content": "## 4. Training and Knowledge Base Enhancement\n*   **Scenario:** New installers or design engineers need to quickly learn and understand the complex and varied utility regulations across different service areas.\n*   **Agent's Role:** The agent's ability to retrieve and present specific utility rules in response to planset checks can serve as a valuable training tool. The generated compliance reports can also be used to build a knowledge base of common issues and best practices for different utilities.\n*   **Benefit:** Accelerates the learning curve for new personnel and ensures a consistent understanding of compliance requirements across the organization.\n\n#",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "4. Training and Knowledge Base Enhancement"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_use_cases_5_auditing_and_quality_assurance",
+        "content": "## 5. Auditing and Quality Assurance\n*   **Scenario:** A solar company needs to periodically audit its completed projects or ongoing designs to ensure continuous adherence to evolving utility regulations.\n*   **Agent's Role:** The agent can be used to systematically review a batch of plansets against the latest utility rules, identifying any projects that might have fallen out of compliance due to rule changes or oversight.\n*   **Benefit:** Maintains high standards of quality and compliance across all projects, reducing long-term liability and ensuring customer satisfaction.",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "5. Auditing and Quality Assurance"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_use_cases_future_and_advanced_use_cases",
+        "content": "## Future and Advanced Use Cases\n\n#",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "Future and Advanced Use Cases"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_use_cases_1_predictive_compliance_analysis",
+        "content": "## 1. Predictive Compliance Analysis\n*   **Scenario:** Anticipating future changes in utility regulations and their potential impact on current or upcoming projects.\n*   **Agent's Role:** By continuously monitoring utility websites for policy updates, the agent could provide proactive alerts about impending rule changes that might affect designs in progress.\n\n#",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "1. Predictive Compliance Analysis"
+        }
+    },
+    {
+        "chunk_id": "utility_rule_checker_use_cases_2_automated_rule_change_detection",
+        "content": "## 2. Automated Rule Change Detection\n*   **Scenario:** Automatically detecting when a utility updates its interconnection standards or tariff structures.\n*   **Agent's Role:** Employ advanced web scraping and NLP to identify and highlight changes in utility documentation, then automatically update internal compliance checks.",
+        "metadata": {
+            "agent_name": "utility_rule_checker",
+            "source_document": "use_cases.md",
+            "section_title": "2. Automated Rule Change Detection"
+        }
+    }
+]

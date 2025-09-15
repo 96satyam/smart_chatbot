@@ -1,0 +1,7 @@
+pinecone-client
+openai 
+python-dotenv 
+tqdm
+fastapi
+uvicorn[standard]
+pydantic

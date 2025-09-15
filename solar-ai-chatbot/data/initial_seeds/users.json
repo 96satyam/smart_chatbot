@@ -1,0 +1,34 @@
+{
+  "users": [
+    {
+      "email": "installer1@example.com",
+      "user_tier": "premium",
+      "technical_expertise_level": 8,
+      "industry_role": "solar_installer",
+      "preferences": {
+        "explanation_depth": "detailed",
+        "preferred_communication_style": "technical"
+      }
+    },
+    {
+      "email": "homeowner1@example.com",
+      "user_tier": "basic",
+      "technical_expertise_level": 3,
+      "industry_role": "homeowner",
+      "preferences": {
+        "explanation_depth": "brief",
+        "preferred_communication_style": "friendly"
+      }
+    },
+    {
+      "email": "support_agent@example.com",
+      "user_tier": "internal",
+      "technical_expertise_level": 9,
+      "industry_role": "support_agent",
+      "preferences": {
+        "explanation_depth": "comprehensive",
+        "preferred_communication_style": "formal"
+      }
+    }
+  ]
+}
